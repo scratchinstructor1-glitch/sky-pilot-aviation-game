@@ -199,6 +199,52 @@ h1 .accent{color:transparent;text-shadow:none}
  #badgePop{top:64px;padding:9px 15px 9px 11px}#badgePop .bpIcon{font-size:38px}#badgePop b{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){#badgePop{transition:opacity .2s}.flashTarget,#shieldBtn.readyGlow{animation:none}}
+
+/* ===== MISSIONS + ACCOUNT + FRIENDS ===== */
+#missionHud{position:fixed;top:calc(72px);left:50%;transform:translateX(-50%);z-index:11;display:none;background:rgba(23,54,93,.88);color:#fff;border:3px solid #fff;border-radius:999px;padding:8px 20px;font-family:"Baloo 2";font-weight:800;font-size:clamp(14px,3.4vw,19px);box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+#missionHud.on{display:block}
+#missionHud .urgent{color:#ffb3b3}
+#missionMenu{z-index:27}
+.missionGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.missionCard{border-radius:22px;padding:16px;text-align:left;color:#fff;border:3px solid rgba(255,255,255,.65);box-shadow:0 6px 0 rgba(23,54,93,.35);font-weight:800}
+.missionCard:active{transform:translateY(4px)}
+.missionCard .mIcon{font-size:38px;display:block;line-height:1.1}
+.missionCard b{font-family:"Baloo 2";font-size:21px;display:block}
+.missionCard small{display:block;font-size:13.5px;line-height:1.4;opacity:.95;margin:3px 0 8px}
+.missionCard .mMeta{display:inline-block;background:rgba(255,255,255,.92);color:#17365d;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:900}
+.missionCard .mStars{float:right;font-size:19px;letter-spacing:2px;text-shadow:0 2px 4px rgba(0,0,0,.35)}
+.mc1{background:linear-gradient(135deg,#f59e0b,#ea580c)}.mc2{background:linear-gradient(135deg,#06b6d4,#2563eb)}
+.mc3{background:linear-gradient(135deg,#e11d74,#7c3aed)}.mc4{background:linear-gradient(135deg,#d97706,#b91c1c)}
+.mc5{background:linear-gradient(135deg,#059669,#0d9488)}.mc6{background:linear-gradient(135deg,#312e81,#7c3aed)}
+.acctBox{background:#eef6ff;border:3px solid #cfe4fb;border-radius:20px;padding:14px;margin-top:12px}
+.acctBox h2{text-align:center}
+.acctInput{width:100%;border:3px solid #c9dcf2;border-radius:999px;padding:12px 18px;font-family:inherit;font-weight:800;font-size:16px;color:#17365d;margin-top:8px;outline:none;background:#fff}
+.acctInput:focus{border-color:#2b7de9}
+.acctHint{font-size:12.5px;font-weight:800;color:#5b7ba5;text-align:center;margin-top:8px;line-height:1.45}
+.googleBtn{width:100%;margin-top:8px;background:none;color:#47648a;font-weight:900;font-size:13.5px;text-decoration:underline;min-height:36px}
+.friendBox{margin-top:14px}
+.searchRow{display:flex;gap:8px;margin-top:8px}
+.searchRow .acctInput{margin-top:0;flex:1;min-width:0}
+.searchBtn{border-radius:999px;padding:0 20px;background:linear-gradient(180deg,#ff5da2,#e11d74);color:#fff;font-family:"Baloo 2";font-weight:800;font-size:17px;box-shadow:0 4px 0 #9d174d}
+#friendResult{display:none;margin-top:12px;background:linear-gradient(180deg,#fff,#ffeef6);border:3px solid #ff9ec4;border-radius:22px;padding:16px;text-align:center;box-shadow:0 12px 30px rgba(225,29,116,.3)}
+#friendResult.on{display:block;animation:friendPop .38s cubic-bezier(.2,1.7,.4,1)}
+@keyframes friendPop{from{transform:scale(.6) translateY(18px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.fAvatar{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#4dd8ff,#7b4ce0);border:4px solid #fff;box-shadow:0 6px 16px rgba(23,54,93,.35)}
+#friendResult b{font-family:"Baloo 2";font-size:25px;color:#17365d;display:block;line-height:1.1}
+#friendResult .fScore{font-weight:900;color:#b45309}
+.addFriendBtn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:999px;background:linear-gradient(180deg,#3ddc84,#12b76a);color:#fff;font-family:"Baloo 2";font-size:21px;font-weight:800;box-shadow:0 6px 0 #0a7a45}
+.addFriendBtn:active{transform:translateY(4px)}
+.addFriendBtn.done{background:#dbe7f5;color:#47648a;box-shadow:0 6px 0 #b9cde6}
+#friendsList{list-style:none;margin:8px 0 0;padding:0;font-weight:800}
+#friendsList li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:#fff;margin-top:6px}
+#friendsList li.me{background:#ffe29a;outline:2px solid #ffb020}
+#friendsList .rank{width:30px;text-align:center;font-family:"Baloo 2"}
+#friendsList .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#friendsList .sc{font-family:"Baloo 2";color:#d97706}
+.removeFriend{background:#ffe1e1;color:#b91c1c;border-radius:50%;width:36px;height:36px;min-height:36px;font-weight:900;flex:none}
+.friendEmpty{font-weight:800;color:#5b7ba5;text-align:center;font-size:14px;padding:8px 4px;line-height:1.5}
+@media(max-width:700px){.missionGrid{grid-template-columns:1fr}#missionHud{top:64px}}
+@media(prefers-reduced-motion:reduce){#friendResult.on{animation:none}}
 </style>
 </head>
 <body>
@@ -219,6 +265,7 @@ h1 .accent{color:transparent;text-shadow:none}
   <button class="hudBtn" id="muteBtn" aria-label="Sound on or off">🔊</button>
   <button class="hudBtn" id="pauseBtn" aria-label="Pause">⏸️</button>
 </div>
+<div id="missionHud" role="status"></div>
 <div id="banner"></div>
 <div id="boostWrap"><div id="boostBar"></div><span>BOOST</span></div>
 <div id="stickBase"><div id="stick">✈️</div></div>
@@ -243,6 +290,8 @@ h1 .accent{color:transparent;text-shadow:none}
       <button class="menuBtn mb4" id="menuWorldsBtn">🌍 Worlds</button>
       <button class="menuBtn mb5" id="menuHowBtn">❓ How to Play</button>
       <button class="menuBtn mb6" id="menuSoundBtn">🔊 Sound</button>
+      <button class="menuBtn mb3" id="menuMissionsBtn">🎯 Missions</button>
+      <button class="menuBtn mb2" id="menuFriendsBtn">👥 Friends</button>
     </div>
     <div class="cols">
       <div>
@@ -250,7 +299,7 @@ h1 .accent{color:transparent;text-shadow:none}
         <div class="skins" id="skins"></div>
         <h2 id="worldsHeading">🌍 Pick your world</h2>
         <div class="worlds" id="worlds"></div>
-        <button class="bigPlay" id="playBtn">▶ &nbsp;TAKE OFF!</button>
+        <button class="bigPlay" id="playBtn">▶ &nbsp;FREE FLY — TAKE OFF!</button>
         <div class="how">
           🕹️ <b>Steer:</b> joystick / WASD / drag — <b>small push = gentle move, big push = fast move!</b> The plane <b>banks</b> and the <b>whole screen tilts</b> as you turn (the tilt is just for looks — the joystick steers!) ✈️<br>
           🛡️ <b>Shield:</b> SHIELD or F blocks one crash &nbsp;➰ <b>Loop-the-loop:</b> LOOP or R<br>
@@ -265,16 +314,47 @@ h1 .accent{color:transparent;text-shadow:none}
         <h2>🏆 GLOBAL TOP 10</h2>
         <ol id="boardList"><li><span class="nm">Loading pilots…</span></li></ol>
         <div id="boardStatus">Connecting to the leaderboard…</div>
-        <div class="authRow">
-          <button class="authBtn primary" id="signInBtn">Sign in with Google</button>
-          <button class="authBtn" id="signOutBtn" style="display:none">Sign out</button>
+        <div class="acctBox" id="accountBox">
+          <h2>👤 Your Pilot Account</h2>
+          <div id="acctForm">
+            <input class="acctInput" id="userNameInput" type="text" placeholder="Username (e.g. SkyAce7)" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false">
+            <input class="acctInput" id="userPassInput" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+            <div class="authRow">
+              <button class="authBtn primary" id="loginBtn">Log in</button>
+              <button class="authBtn" id="createAcctBtn">Create account</button>
+            </div>
+            <div class="acctHint">One username + password works in <b>all 3 of Jamil's games</b> 🎮<br>Pick a username your friends can find you by!</div>
+            <button class="googleBtn" id="googleBtn">or sign in with Google instead</button>
+          </div>
+          <div class="authRow"><button class="authBtn" id="signOutBtn" style="display:none">Sign out</button></div>
+          <div id="whoAmI">Playing as guest — create an account to save scores &amp; add friends!</div>
+          <div class="friendBox" id="friendBox">
+            <h2 style="text-align:center">👥 Find a Friend</h2>
+            <div class="searchRow">
+              <input class="acctInput" id="friendSearchInput" type="text" placeholder="Type friend's username…" maxlength="16" autocapitalize="none" spellcheck="false">
+              <button class="searchBtn" id="friendSearchBtn">🔍 Find</button>
+            </div>
+            <div id="friendResult"></div>
+            <h2 style="text-align:center;margin-top:16px">🏆 Friend Leaderboard</h2>
+            <ol id="friendsList"></ol>
+            <div class="friendEmpty" id="friendsEmpty">Log in, then search a friend's username above to add them here! 👆</div>
+          </div>
         </div>
-        <div id="whoAmI">Playing as guest — sign in to put your score on the board!</div>
       </div>
     </div>
   </div>
 </div>
 
+
+<!-- MISSIONS -->
+<div class="overlay" id="missionMenu">
+  <div class="panel">
+    <h1 style="font-size:clamp(34px,7vw,52px)">🎯 MISSIONS</h1>
+    <p class="tag">Real pilot jobs! Beat the timer, earn ⭐⭐⭐ stars &amp; bonus coins 🪙</p>
+    <div class="missionGrid" id="missionGrid"></div>
+    <div class="btnCol"><button class="btn go" id="missionCloseBtn">✈️ Back to menu</button></div>
+  </div>
+</div>
 
 <!-- BADGES -->
 <div class="overlay" id="badgeMenu">
@@ -305,7 +385,9 @@ h1 .accent{color:transparent;text-shadow:none}
       ⛈️ Dodge storms &amp; mountains — you have 3 hearts.<br>
       👑 Every 3 levels the <b>Storm King</b> appears — zap him with rings!<br>
       🪙 Score becomes coins → buy skins in the Plane Shop.<br>
-      🏅 Earn <b>badges</b> for bonus coins!
+      🏅 Earn <b>badges</b> for bonus coins!<br>
+      🎯 <b>Missions:</b> deliveries, rescues, races vs rival planes, canyon runs, landings &amp; the Storm King — with timers and ⭐ stars!<br>
+      👥 <b>Friends:</b> make a username + password, search your friend's username, and tap <b>Add Friend</b> when they pop up!
     </div>
     <div class="btnCol"><button class="btn go" id="howCloseBtn">✈️ Got it — let's fly!</button></div>
   </div>
@@ -346,7 +428,7 @@ h1 .accent{color:transparent;text-shadow:none}
     <div class="btnCol">
       <button class="btn go" id="againBtn">✈️ Fly again!</button>
       <button class="btn warn" id="shopBtn">🛍️ Skin Shop — spend my coins!</button>
-      <button class="btn warn" id="overSignInBtn" style="display:none">🏆 Sign in to save my score</button>
+      <button class="btn warn" id="overSignInBtn" style="display:none">👤 Log in to save my score</button>
       <button class="btn" id="overBadgesBtn">🏅 My Badges</button>
       <button class="btn" id="overMenuBtn">🏠 Back to menu</button>
     </div>
@@ -844,12 +926,62 @@ function makeBalloon(){
  [-.45,.45].forEach(function(x){var rope=box(.07,1.5,.07,0x6b4a25,x,-.35,0);rope.rotation.z=x>0?-.25:.25;g.add(rope)});
  return g;
 }
+function makeTown(){
+ var g=new THREE.Group();
+ var road=box(3.2,.14,26,0x475569,0,.08,0);g.add(road);
+ for(var i=0;i<7;i++){var side=i%2?1:-1,hx=side*(3.6+Math.random()*2.4),hz=-11+i*3.6;
+  var h=1.6+Math.random()*1.8;
+  g.add(box(2.4,h,2.4,CITY[Math.floor(Math.random()*CITY.length)],hx,h/2,hz));
+  var roof=new THREE.Mesh(new THREE.ConeGeometry(2,.95,4),mat(0xb91c1c));
+  roof.position.set(hx,h+.45,hz);roof.rotation.y=Math.PI/4;g.add(roof);
+  var win=box(.5,.6,.08,0xffe066,hx-side*1.22,h*.55,hz);g.add(win)}
+ var tower=box(1.5,5.4,1.5,0xfff1d6,-4.6,2.7,2);g.add(tower);
+ var spire=new THREE.Mesh(new THREE.ConeGeometry(1.25,2,4),mat(0x2563eb));
+ spire.position.set(-4.6,6.4,2);spire.rotation.y=Math.PI/4;g.add(spire);
+ g.traverse(function(o){if(o.isMesh)o.castShadow=true});
+ return g;
+}
+function makeAirport(){
+ var g=new THREE.Group();
+ var strip=box(4.6,.16,30,0x334155,0,.09,0);g.add(strip);
+ for(var i=0;i<7;i++)g.add(box(.55,.2,2,0xffffff,0,.12,-12+i*4));
+ var tw=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.05,6.4,10),mat(0xf8fafc));
+ tw.position.set(4.4,3.2,-6);g.add(tw);
+ var cab=box(2.3,1.5,2.3,0x38bdf8,4.4,7.1,-6);g.add(cab);
+ g.add(box(2.7,.4,2.7,0xff4d4d,4.4,8.05,-6));
+ var hangar=box(5,2.6,4.4,0xffb020,4.8,1.3,4);g.add(hangar);
+ var hRoof=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,4.4,12,1,false,0,Math.PI),mat(0xea580c));
+ hRoof.rotation.z=Math.PI/2;hRoof.rotation.y=Math.PI/2;hRoof.position.set(4.8,2.6,4);g.add(hRoof);
+ var mini=makeTrafficPlane(0xff5da2);mini.scale.setScalar(.8);mini.position.set(0,1,-2);mini.rotation.y=.25;g.add(mini);
+ g.traverse(function(o){if(o.isMesh)o.castShadow=true});
+ return g;
+}
+function makeTrafficPlane(color){
+ var g=new THREE.Group();
+ var body=new THREE.Mesh(new THREE.CylinderGeometry(.62,.8,3.9,14),shiny(color));
+ body.rotation.x=Math.PI/2;g.add(body);
+ var nose=ball(.6,0xffffff,0,0,-1.95);g.add(nose);
+ g.add(box(5.4,.2,1.05,0xffffff,0,-.08,.1));
+ g.add(box(2.1,.16,.8,0xffffff,0,.3,1.85));
+ g.add(box(.16,1.05,.85,color,0,.75,1.8));
+ var cock=ball(.52,0xbfe9ff,0,.52,-.3);cock.scale.set(1,.8,1.4);g.add(cock);
+ var pr=new THREE.Group();pr.position.set(0,0,-2.65);
+ pr.add(box(.24,2.6,.09,0x8a5a2b));pr.add(box(2.6,.24,.09,0x8a5a2b));
+ pr.add(ball(.26,0xffd23f));g.add(pr);g.userData.prop=pr;
+ return g;
+}
 function spawnDecor(z,anywhere){
  if(!has3D)return;var w=WORLDS[worldIdx],g,kind=Math.random(),side=Math.random()<.5?-1:1;
- if(kind<.34){g=makeCloud(false);g.scale.setScalar(1+Math.random()*1.5);g.position.set(side*(13+Math.random()*34),11+Math.random()*15,z)}
- else if(kind<.44){g=makeBalloon();g.scale.setScalar(1.25);g.position.set(side*(15+Math.random()*26),8+Math.random()*10,z)}
- else if(worldIdx===1&&kind<.78){g=makeBuilding(6+Math.random()*13);g.position.set(side*(17+Math.random()*22),0,z)}
- else if(kind<.8){g=makeIsland();g.position.set(side*(16+Math.random()*26),0,z)}
+ if(kind<.07){g=makeTrafficPlane(CITY[Math.floor(Math.random()*CITY.length)]);
+   g.rotation.y=Math.PI; /* oncoming traffic */
+   g.position.set(side*(17+Math.random()*13),6.5+Math.random()*7,z);
+   g.userData.traffic=15+Math.random()*7;g.userData.baseY=g.position.y}
+ else if(kind<.14){g=makeTown();g.position.set(side*(19+Math.random()*16),0,z)}
+ else if(kind<.19){g=makeAirport();g.position.set(side*(21+Math.random()*13),0,z)}
+ else if(kind<.44){g=makeCloud(false);g.scale.setScalar(1+Math.random()*1.5);g.position.set(side*(13+Math.random()*34),11+Math.random()*15,z)}
+ else if(kind<.52){g=makeBalloon();g.scale.setScalar(1.25);g.position.set(side*(15+Math.random()*26),8+Math.random()*10,z)}
+ else if(worldIdx===1&&kind<.84){g=makeBuilding(6+Math.random()*13);g.position.set(side*(17+Math.random()*22),0,z)}
+ else if(kind<.88){g=makeIsland();g.position.set(side*(16+Math.random()*26),0,z)}
  else{g=makeMountain(7+Math.random()*9);g.position.set(side*(22+Math.random()*24),0,z)}
  scene.add(g);decor.push(g);
 }
@@ -931,12 +1063,12 @@ var state="menu",score=0,best=0,combo=0,bestCombo=0,lives=3,ringCount=0,starCoun
 var keys={},joy={x:0,y:0,on:false},drag=null;
 var gemCount=0,bossCount=0,coinPickupCount=0,coinsAwarded=true,lastCoinParts=null;
 function pendingCoins(){
- return Math.floor(score/10)+ringCount*2+starCount+gemCount*25+bossCount*100+coinPickupCount*5;
+ return Math.floor(score/10)+ringCount*2+starCount+gemCount*25+bossCount*100+coinPickupCount*5+missionBonus;
 }
 function awardCoins(){
  if(coinsAwarded)return 0;
  var amount=pendingCoins();
- lastCoinParts={base:Math.floor(score/10),rings:ringCount*2,stars:starCount,gems:gemCount*25,boss:bossCount*100,pickups:coinPickupCount*5,total:amount};
+ lastCoinParts={base:Math.floor(score/10),rings:ringCount*2,stars:starCount,gems:gemCount*25,boss:bossCount*100,pickups:coinPickupCount*5,mission:missionBonus,total:amount};
  coinsAwarded=true;
  if(amount>0){coins+=amount;saveCoins()}
  updateCoinUI();renderSkins();
@@ -946,6 +1078,154 @@ var curSpeed=26,keyX=0,keyY=0,lastScoreShown=-1,lastComboShown=-1,lastBoostShown
 var feverT=0,rollT=0,rollCD=0,rollDir=1,rollCount=0,currentBank=0,dragVx=0,screenTilt=0,loopT=0,loopCD=0,shieldOn=false,shieldCD=0,
     stormT=26,stormZoneT=0,lightningT=0,boss=null,hueT=0;
 var RAINBOW=[0xff4d6d,0xff8a3d,0xffd23f,0x3ddc84,0x4dd8ff,0x9b5de5];
+
+/* ---------- MISSIONS ---------- */
+var MISSIONS=[
+ {id:"deliver",icon:"📦",name:"Package Delivery",world:0,goal:"rings",target:8,time:95,reward:150,cls:"mc1",
+  desc:"Drop 8 packages through the glowing rings before time runs out!"},
+ {id:"rescue",icon:"🚁",name:"Island Rescue",world:0,goal:"stars",target:10,time:95,reward:150,cls:"mc2",
+  desc:"Rescue 10 stranded islanders — grab the ⭐ stars to pick them up!"},
+ {id:"race",icon:"🏁",name:"Sky Race",world:1,goal:"race",target:10,time:130,reward:220,cls:"mc3",
+  desc:"Race 3 rival pilots through 10 checkpoint rings. Finish 1st for ⭐⭐⭐!"},
+ {id:"canyon",icon:"🏜️",name:"Canyon Run",world:2,goal:"rings",target:8,time:95,reward:200,cls:"mc4",
+  desc:"Thread 8 rings through the narrow canyon — walls are close, mountains everywhere!"},
+ {id:"land",icon:"🛬",name:"Perfect Landing",world:0,goal:"land",target:5,time:140,reward:200,cls:"mc5",
+  desc:"Fly 5 rings, then land on the runway: stay LOW and in the MIDDLE as it reaches you!"},
+ {id:"storm",icon:"⛈️",name:"Storm King Showdown",world:3,goal:"boss",target:1,time:140,reward:300,cls:"mc6",
+  desc:"The Storm King is here NOW. Zap him with rings to defeat him before time runs out!"}
+];
+var mission=null,missionT=0,missionWon=false,missionFailed=false,missionStars=0,missionBonus=0,
+    missionPhase="",landAttempts=0,rivals=[],runways=[],racePos=4,missionHudCache="";
+var missionBest={};
+try{missionBest=JSON.parse(localStorage.getItem("skyPilotMissions")||"{}")||{}}catch(e){}
+function saveMissionBest(){try{localStorage.setItem("skyPilotMissions",JSON.stringify(missionBest))}catch(e){}}
+function missionProgress(){
+ if(!mission)return 0;
+ if(mission.goal==="stars")return starCount+gemCount*2;
+ if(mission.goal==="boss")return bossCount;
+ return ringCount;
+}
+function renderMissions(){
+ var grid=$("missionGrid");grid.innerHTML="";
+ MISSIONS.forEach(function(m){
+  var stars=missionBest[m.id]||0;
+  var b=document.createElement("button");b.className="missionCard "+m.cls;
+  b.innerHTML='<span class="mStars">'+"⭐".repeat(stars)+"☆".repeat(3-stars)+'</span>'+
+   '<span class="mIcon">'+m.icon+'</span><b>'+m.name+'</b><small>'+m.desc+'</small>'+
+   '<span class="mMeta">⏱️ '+m.time+'s · 🪙 +'+m.reward+' bonus</span>';
+  b.onclick=function(){$("missionMenu").classList.remove("on");startMission(m)};
+  grid.appendChild(b);
+ });
+}
+function openMissions(){renderMissions();$("missionMenu").classList.add("on");sfx("click")}
+function startMission(m){
+ mission=m;
+ if(worldIdx!==m.world){worldIdx=m.world;
+   document.querySelectorAll(".world").forEach(function(x,j){x.classList.toggle("sel",j===worldIdx)});
+   applyWorld()}
+ startGame();
+}
+function makeRunway(landing){
+ var g=new THREE.Group();
+ var strip=box(10,.18,110,0x334155,0,.1,0);strip.receiveShadow=true;g.add(strip);
+ g.add(box(10.6,.12,110,0xf8fafc,0,.04,0));
+ for(var i=0;i<13;i++)g.add(box(.8,.22,4.2,0xffffff,0,.14,-48+i*8));
+ [-4.2,-2.8,-1.4,0,1.4,2.8,4.2].forEach(function(x){g.add(box(.85,.22,5,0xffffff,x,.14,-50))});
+ for(var j=0;j<11;j++){[-5.6,5.6].forEach(function(x){
+   var lamp=ball(.34,j%2?0xffd23f:0x4dd8ff,x,.5,-50+j*10);
+   lamp.material=new THREE.MeshBasicMaterial({color:j%2?0xffd23f:0x4dd8ff});g.add(lamp)})}
+ if(landing){
+   var arch=new THREE.Mesh(new THREE.TorusGeometry(6.4,.5,10,32,Math.PI),
+     new THREE.MeshBasicMaterial({color:0x3ddc84}));
+   arch.position.set(0,.2,52);g.add(arch);
+   var sign=ball(1.15,0x3ddc84,0,7.4,52);
+   sign.material=new THREE.MeshBasicMaterial({color:0x3ddc84});g.add(sign);
+ }
+ g.position.set(0,0,landing?-165:-38);
+ scene.add(g);
+ var r={g:g,landing:!!landing,judged:false};
+ runways.push(r);return r;
+}
+function ensureRivals(){
+ if(rivals.length||!has3D)return;
+ [0xff4d4d,0x12c48b,0xffb020].forEach(function(c,i){
+   var g=makeTrafficPlane(c);g.scale.setScalar(1.12);g.visible=false;scene.add(g);
+   rivals.push({g:g,prog:0,rate:.145+i*.016,lane:[-7,7,-3.5][i],y:[8,9,5.5][i],ph:i*2.1});
+ });
+}
+function updateMissionHud(){
+ var hud=$("missionHud");
+ if(!mission||state!=="playing"){hud.classList.remove("on");return}
+ hud.classList.add("on");
+ var t=Math.max(0,Math.ceil(missionT));
+ var txt;
+ if(missionPhase==="landing")txt="🛬 LAND NOW — low & middle! ⏱️ "+t+"s";
+ else if(mission.goal==="race")txt="🏁 Position "+racePos+"/4 · Checkpoints "+Math.min(ringCount,mission.target)+"/"+mission.target+" · ⏱️ "+t+"s";
+ else if(mission.goal==="boss")txt="⛈️ Defeat the Storm King! · ⏱️ "+t+"s";
+ else txt=mission.icon+" "+mission.name+" · "+Math.min(missionProgress(),mission.target)+"/"+mission.target+" · ⏱️ "+t+"s";
+ if(txt!==missionHudCache){missionHudCache=txt;
+   hud.innerHTML=txt.replace("⏱️ "+t+"s",'<span class="'+(t<=10?"urgent":"")+'">⏱️ '+t+'s</span>')}
+}
+function finishMission(won,why){
+ if(!mission||missionWon||missionFailed)return;
+ if(won){
+   missionWon=true;
+   var timeFrac=missionT/mission.time;
+   missionStars=1+(timeFrac>.28?1:0)+((lives>=3||(mission.goal==="race"&&racePos===1))?1:0);
+   if(mission.goal==="race"&&racePos>1)missionStars=Math.min(missionStars,2);
+   missionBonus=mission.reward+missionStars*40;
+   if((missionBest[mission.id]||0)<missionStars){missionBest[mission.id]=missionStars;saveMissionBest()}
+   banner("🎉 MISSION COMPLETE! "+"⭐".repeat(missionStars));
+   sfx("cheer");confetti(120);coinShower(22);
+ }else{
+   missionFailed=true;missionStars=0;missionBonus=0;
+   banner(why||"⏰ TIME UP! Mission failed");
+   sfx("over");
+ }
+ state="over";stopMusic();resetInputs();
+ setTimeout(showGameOver,1500);
+}
+function checkMission(){
+ if(!mission||missionWon||missionFailed||state!=="playing")return;
+ if(mission.goal==="land"&&missionPhase!=="landing"&&ringCount>=mission.target){
+   missionPhase="landing";landAttempts=2;makeRunway(true);
+   banner("🛬 RUNWAY AHEAD — get LOW & MIDDLE!");sfx("level");return;
+ }
+ if(mission.goal!=="land"&&missionProgress()>=mission.target)finishMission(true);
+}
+function updateMission(dt){
+ if(!mission||state!=="playing")return;
+ missionT-=dt;
+ if(missionT<=0){missionT=0;updateMissionHud();finishMission(false,"⏰ TIME UP! Mission failed");return}
+ if(mission.goal==="race"){
+   var playerProg=ringCount+Math.min(.9,distAcc/1400);
+   racePos=1;
+   rivals.forEach(function(r){
+     r.prog+=dt*r.rate*(1+Math.sin(hueT*.7+r.ph)*.22);
+     if(r.prog>playerProg)racePos++;
+     var dz=clampN(-6-(r.prog-playerProg)*20,-58,13);
+     r.g.position.x=damp(r.g.position.x,r.lane+Math.sin(hueT*1.3+r.ph)*1.6,3,dt);
+     r.g.position.y=r.y+Math.sin(hueT*2.4+r.ph)*.55;
+     r.g.position.z=damp(r.g.position.z,dz,2.4,dt);
+     r.g.rotation.z=Math.sin(hueT*1.3+r.ph)*.35;
+     if(r.g.userData.prop)r.g.userData.prop.rotation.z+=dt*34;
+   });
+ }
+ if(missionPhase==="landing"){
+   for(var i=0;i<runways.length;i++){var r=runways[i];
+     if(r.landing&&!r.judged&&r.g.position.z>=-50){
+       r.judged=true;
+       if(py<3.4&&Math.abs(px)<5.6){score+=600;setScore();finishMission(true)}
+       else{
+         landAttempts--;
+         if(landAttempts>0){banner("🛬 Missed! Runway coming again — LOW & MIDDLE!");sfx("miss");
+           setTimeout(function(){if(state==="playing"&&missionPhase==="landing")makeRunway(true)},900)}
+         else finishMission(false,"🛬 Landing missed! Mission failed");
+       }
+     }}
+ }
+ updateMissionHud();
+}
 function confetti(n){
  var cols=["#ff4d6d","#ffb020","#ffd23f","#3ddc84","#4dd8ff","#b06be8","#ff5da2"];
  for(var i=0;i<(n||50);i++){var d=document.createElement("div");d.className="confetti";
@@ -1033,6 +1313,8 @@ function setScore(){var sc=Math.floor(score);
  if(combo!==lastComboShown){lastComboShown=combo;$("combo").textContent=combo>=2?" ×"+combo+" 🔥":""}
  updateCoinUI()}
 function clearWorld(){
+ runways.forEach(function(r){scene.remove(r.g)});runways.length=0;
+ rivals.forEach(function(r){r.g.visible=false});
  [rings,pickups,obstacles,decor,particles].forEach(function(arr){
    arr.forEach(function(o){scene.remove(o.g||o)});arr.length=0});
  for(var j=0;j<26;j++)spawnDecor(-Math.random()*140,true);
@@ -1041,7 +1323,15 @@ function startGame(){
  if(!has3D){toast("The 3D sky couldn't load — check your connection ✈️");return}
  audio();clearWorld();
  score=0;combo=0;bestCombo=0;lives=3;ringCount=0;starCount=0;level=1;boost=100;
- px=0;py=6;vx=0;vy=0;invincible=0;spawnT=.7;state="playing";
+ px=0;py=2.1;vx=0;vy=0;invincible=0;spawnT=2.6;state="playing";
+ missionWon=false;missionFailed=false;missionStars=0;missionBonus=0;missionPhase="";missionHudCache="";
+ missionT=mission?mission.time:0;racePos=4;distAcc=0;
+ makeRunway(false);
+ if(mission&&mission.goal==="race"){ensureRivals();
+   rivals.forEach(function(r,i){r.prog=0;r.g.visible=true;
+     r.g.position.set(r.lane,r.y,-11-i*6)})}
+ if(mission&&mission.goal==="storm"){stormT=6;
+   setTimeout(function(){if(state==="playing"&&mission&&mission.goal==="storm"&&!boss)spawnBoss()},1100)}
  curSpeed=WORLDS[worldIdx].speed*.5;keyX=0;keyY=0;boosting=false;drag=null;joy.on=false;joy.x=0;joy.y=0;stick.style.transform="";lastBoostShown=-1;
  gemCount=0;bossCount=0;coinPickupCount=0;coinsAwarded=false;lastCoinParts=null;updateCoinUI();
  feverT=0;rollT=0;rollCD=0;rollCount=0;currentBank=0;screenTilt=0;loopT=0;loopCD=0;shieldOn=false;shieldCD=0;stormT=26;stormZoneT=0;
@@ -1049,13 +1339,13 @@ function startGame(){
  setTimeout(checkAchievements,900);updateActionBtns();
  if(boss){scene.remove(boss.g);boss=null}
  $("bossWrap").classList.remove("on");$("feverGlow").classList.remove("on");$("speedLines").classList.remove("on");
- plane.visible=true;plane.rotation.set(0,0,0);plane.position.set(0,6,0);
- setHearts();setScore();
+ plane.visible=true;plane.rotation.set(0,0,0);plane.position.set(0,2.1,0);
+ setHearts();setScore();updateMissionHud();
  $("menu").classList.remove("on");$("overMenu").classList.remove("on");$("pauseMenu").classList.remove("on");
  $("hud").classList.add("on");$("boostWrap").classList.add("on");
  $("stickBase").classList.add("on");$("boostBtn").classList.add("on");$("rollBtn").classList.add("on");
  $("shieldBtn").classList.add("on");$("loopBtn").classList.add("on");
- banner("∞ TAKE OFF! ∞ ✈️");sfx("level");startMusic();
+ banner(mission?mission.icon+" "+mission.name.toUpperCase()+"!":"🛫 TAKE OFF — pull up! ✈️");sfx("level");startMusic();
 }
 function endFlight(){
  state="dying";overT=0;stopMusic();sfx("over");burst(plane.position,0xff8a3d,30);
@@ -1077,6 +1367,7 @@ function showGameOver(){
  if(cp.gems)parts.push("gems +"+fmt(cp.gems));
  if(cp.boss)parts.push("Storm King +"+fmt(cp.boss));
  if(cp.pickups)parts.push("coin pickups +"+fmt(cp.pickups));
+ if(cp.mission)parts.push("🎯 mission bonus +"+fmt(cp.mission));
  var afford=SKINS.filter(function(s2,i2){return ownedSkins.indexOf(i2)<0&&coins>=s2.price});
  var nextSkin=SKINS.filter(function(s2,i2){return ownedSkins.indexOf(i2)<0}).sort(function(a,b){return a.price-b.price})[0];
  $("coinBreakdown").innerHTML="🪙 <b>+"+fmt(earnedCoins)+" coins!</b> ("+parts.join(" · ")+")<br>"+
@@ -1085,9 +1376,13 @@ function showGameOver(){
    :"👑 You own EVERY skin, Sky Legend!");
  if(earnedCoins>=50){coinShower(Math.min(30,8+Math.floor(earnedCoins/12)));sfx("buy")}
  var s=Math.floor(score);
- $("overTitle").textContent=s>=6000?"SKY LEGEND! 👑":s>=3000?"AMAZING FLIGHT! 🌟":s>=1200?"GREAT FLIGHT!":"GOOD TRY, PILOT!";
- $("overSub").textContent=s>=3000?"The clouds are cheering for you! 🎉":"Every great pilot practices — fly again!";
- $("hud").classList.remove("on");$("boostWrap").classList.remove("on");
+ if(mission&&missionWon){$("overTitle").textContent="🎯 MISSION COMPLETE! "+"⭐".repeat(missionStars);
+   $("overSub").textContent=mission.icon+" "+mission.name+" — bonus 🪙 +"+fmt(missionBonus)+" coins!"}
+  else if(mission&&missionFailed){$("overTitle").textContent="🎯 MISSION FAILED";
+   $("overSub").textContent=mission.icon+" "+mission.name+" — so close, pilot! Try again!"}
+  else $("overTitle").textContent=s>=6000?"SKY LEGEND! 👑":s>=3000?"AMAZING FLIGHT! 🌟":s>=1200?"GREAT FLIGHT!":"GOOD TRY, PILOT!";
+ if(!mission||(!missionWon&&!missionFailed))$("overSub").textContent=s>=3000?"The clouds are cheering for you! 🎉":"Every great pilot practices — fly again!";
+ $("hud").classList.remove("on");$("boostWrap").classList.remove("on");$("missionHud").classList.remove("on");
  $("stickBase").classList.remove("on");$("boostBtn").classList.remove("on");$("rollBtn").classList.remove("on");
  $("shieldBtn").classList.remove("on");$("loopBtn").classList.remove("on");
  $("feverGlow").classList.remove("on");$("speedLines").classList.remove("on");$("bossWrap").classList.remove("on");
@@ -1103,7 +1398,7 @@ function pauseGame(on){
 function toMenu(){
  var banked=0;
  if((state==="playing"||state==="paused")&&!coinsAwarded)banked=awardCoins();
- state="menu";resetInputs();stopMusic();clearWorld();renderSkins();
+ state="menu";mission=null;missionPhase="";$("missionHud").classList.remove("on");resetInputs();stopMusic();clearWorld();renderSkins();
  if(banked>0)setTimeout(function(){toast("🪙 +"+fmt(banked)+" coins banked from that flight!")},350);
  plane.visible=true;plane.rotation.set(0,0,0);px=0;py=6;plane.position.set(0,6,0);
  $("pauseMenu").classList.remove("on");$("overMenu").classList.remove("on");
@@ -1114,7 +1409,7 @@ function toMenu(){
  if(boss){scene.remove(boss.g);boss=null}feverT=0;
  $("menu").classList.add("on");
 }
-$("playBtn").onclick=startGame;
+$("playBtn").onclick=function(){mission=null;startGame()};
 $("againBtn").onclick=startGame;
 $("restartBtn").onclick=function(){
  if((state==="playing"||state==="paused")&&!coinsAwarded){var e=awardCoins();if(e>0)toast("🪙 +"+fmt(e)+" coins banked!")}
@@ -1136,10 +1431,14 @@ $("howCloseBtn").onclick=function(){$("howMenu").classList.remove("on");sfx("cli
 $("menuShopBtn").onclick=function(){sfx("click");scrollToEl("shopHeading");scrollToEl("skins")};
 $("menuWorldsBtn").onclick=function(){sfx("click");scrollToEl("worlds")};
 $("menuBoardBtn").onclick=function(){sfx("click");scrollToEl("boardPanel")};
+$("menuMissionsBtn").onclick=openMissions;
+$("missionCloseBtn").onclick=function(){$("missionMenu").classList.remove("on");sfx("click")};
+$("menuFriendsBtn").onclick=function(){sfx("click");scrollToEl("accountBox")};
 $("menuSoundBtn").onclick=function(){audio();toggleSound()};
 
 /* ---------- Input ---------- */
 addEventListener("keydown",function(e){
+ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;
  keys[e.key.toLowerCase()]=true;
  if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(e.key.toLowerCase())>=0)e.preventDefault();
  if(e.key==="Escape"||e.key.toLowerCase()==="p"){if(state==="playing")pauseGame(true);else if(state==="paused")pauseGame(false)}
@@ -1250,8 +1549,14 @@ function loop(now){
 function moveWorld(dt,speed,ambient){
  decorT-=dt;
  if(decorT<=0){spawnDecor(SPAWN_Z);decorT=.55+Math.random()*.5}
- for(var i=decor.length-1;i>=0;i--){decor[i].position.z+=speed*dt;
-   if(decor[i].position.z>26){scene.remove(decor[i]);decor.splice(i,1)}}
+ for(var i=decor.length-1;i>=0;i--){var dc=decor[i];
+   dc.position.z+=(speed+(dc.userData.traffic||0))*dt;
+   if(dc.userData.traffic){dc.position.y=dc.userData.baseY+Math.sin(hueT*2.2+i)*.5;
+     dc.rotation.z=Math.sin(hueT*1.6+i)*.18;
+     if(dc.userData.prop)dc.userData.prop.rotation.z+=dt*30}
+   if(dc.position.z>30){scene.remove(dc);decor.splice(i,1)}}
+ for(var rw=runways.length-1;rw>=0;rw--){runways[rw].g.position.z+=speed*dt;
+   if(runways[rw].g.position.z>95){scene.remove(runways[rw].g);runways.splice(rw,1)}}
  for(var j=particles.length-1;j>=0;j--){var p=particles[j];p.life-=dt;
    p.g.position.x+=p.vx*dt;p.g.position.y+=p.vy*dt;p.g.position.z+=(p.vz+speed)*dt;
    p.g.rotation.x+=dt*7;p.g.rotation.y+=dt*9;p.g.scale.setScalar(Math.max(.01,p.life));
@@ -1288,7 +1593,8 @@ function update(dt){
    vx=damp(vx,ix*20.5,ix!==0?7.5:10,dt);
    vy=damp(vy,iy*15.5,iy!==0?7.5:10,dt);
    px+=vx*dt;py+=vy*dt;
-   if(px>14){px=14;if(vx>0)vx=0}if(px<-14){px=-14;if(vx<0)vx=0}
+   var boundX=(mission&&mission.id==="canyon")?8.5:14;
+   if(px>boundX){px=boundX;if(vx>0)vx=0}if(px<-boundX){px=-boundX;if(vx<0)vx=0}
    if(py>13.5){py=13.5;if(vy>0)vy=0}if(py<1.8){py=1.8;if(vy<0)vy=0}
  }else{
    var opx=px,opy=py;
@@ -1363,6 +1669,10 @@ function update(dt){
    if(Math.random()<.4){var cx=(Math.random()-.5)*18,cy=3.6+Math.random()*8.2;
      for(var ci=0;ci<4;ci++)spawnCoin(cx,cy,SPAWN_Z-10-ci*6)}
    if(Math.random()<.07)spawnGem((Math.random()-.5)*19,3.6+Math.random()*8.4,SPAWN_Z-16);
+   if(mission&&mission.id==="canyon"){spawnObstacle(999,999,"mountain");
+     if(Math.random()<.6)spawnObstacle(999,999,"mountain")}
+   if(mission&&mission.id==="rescue")
+     for(var rs=0;rs<3;rs++)spawnStar((Math.random()-.5)*18,3.5+Math.random()*8,SPAWN_Z-12-rs*7);
  }
  moveWorld(dt,speed,false);
  var P=plane.position,i,o,d;
@@ -1432,6 +1742,8 @@ function update(dt){
      if(Math.abs(P.x-o.g.position.x)<o.radius+2.2){score+=25;setScore()}}
    if(o.g.position.z>26){scene.remove(o.g);obstacles.splice(i,1)}
  }
+ checkMission();
+ updateMission(dt);
 }
 function now0(){return performance.now()}
 
@@ -1458,14 +1770,15 @@ function saveScore(s){
    $("saveNote").textContent="🏆 Score: "+s.toLocaleString()+" — leaderboard is offline right now, so it couldn't be saved online.";
    $("overSignInBtn").style.display="none";return}
  if(!fbUser){pendingScore=Math.max(pendingScore||0,s);
-   $("saveNote").textContent="Sign in with Google and this score ("+s.toLocaleString()+") goes on the global board!";
+   $("saveNote").textContent="Log in with your username and this score ("+s.toLocaleString()+") goes on the global board!";
    $("overSignInBtn").style.display="";return}
  $("overSignInBtn").style.display="none";
- var name=((fbUser.displayName||"Pilot")+"").slice(0,40);
+ var name=((myUsername||fbUser.displayName||"Pilot")+"").slice(0,40);
  var ref=firebase.firestore().collection("aviationScores").doc(fbUser.uid);
  ref.get().then(function(doc){
    var prev=doc.exists?Number(doc.data().score||0):0;
-   if(s>prev)return ref.set({name:name,score:s,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+   updateProfileScore(s);
+   if(s>prev)return ref.set({name:name,score:s,username:myUsername||name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
      .then(function(){$("saveNote").textContent="🏆 New best saved to the global board: "+s.toLocaleString()+"!";toast("Score saved to the leaderboard! 🏆")});
    $("saveNote").textContent="Your board best is still "+prev.toLocaleString()+" — beat it next flight! ✈️";
  }).catch(function(err){
@@ -1475,7 +1788,68 @@ function saveScore(s){
      :"Couldn't reach the leaderboard — your score will save when you're back online.";
  });
 }
-function signIn(){
+/* ---------- Username + password account & friends (shared by all 3 games) ----------
+   Auth email is synthetic: username@players.jamilgames.local
+   usernames/{usernameLower} -> {uid, username}
+   profiles/{uid} -> {username, usernameLower, friends:[uid], scores:{skyPilot}, bestScore} */
+var myUsername=null,myProfile=null,profileUnsub=null,friendProfiles={};
+function synthEmail(u){return u.toLowerCase()+"@players.jamilgames.local"}
+function validUsername(u){return /^[A-Za-z0-9_]{3,16}$/.test(u)}
+function acctBusy(b){["loginBtn","createAcctBtn","googleBtn"].forEach(function(id){$(id).disabled=b})}
+function authError(err,creating){
+ var code=err&&err.code||"";
+ if(code==="auth/email-already-in-use")return "😢 That username is taken — try another one!";
+ if(code==="auth/weak-password")return "🔐 Password needs at least 6 characters.";
+ if(code==="auth/user-not-found"||code==="auth/wrong-password"||code==="auth/invalid-credential"||code==="auth/invalid-login-credentials")
+   return creating?"Couldn't create the account — try again!":"😢 Wrong username or password. New here? Tap Create account!";
+ if(code==="auth/operation-not-allowed")return "👤 Username accounts aren't switched on yet — guest play & Google still work!";
+ if(code==="auth/network-request-failed")return "📡 No connection — check your internet and try again.";
+ if(code==="auth/too-many-requests")return "⏳ Too many tries — wait a minute and try again.";
+ return "Something went wrong — guest play still works! ✈️";
+}
+function readCreds(){
+ var u=$("userNameInput").value.trim(),pw=$("userPassInput").value;
+ if(!validUsername(u)){toast("👤 Username: 3–16 letters, numbers or _ (no spaces)");return null}
+ if(pw.length<6){toast("🔐 Password needs at least 6 characters");return null}
+ return {u:u,pw:pw};
+}
+function createAccount(){
+ audio();
+ if(!fbReady){toast("📡 Accounts are offline right now — guest play works! ✈️");return}
+ var c=readCreds();if(!c)return;
+ acctBusy(true);toast("Creating your pilot account… 👤");
+ var lower=c.u.toLowerCase(),db=firebase.firestore();
+ db.collection("usernames").doc(lower).get().then(function(doc){
+   if(doc.exists&&doc.data()&&doc.data().uid){acctBusy(false);toast("😢 That username is taken — try another one!");return null}
+   return firebase.auth().createUserWithEmailAndPassword(synthEmail(c.u),c.pw)
+     .then(function(cred){
+       var uid=cred.user.uid;
+       return db.runTransaction(function(tx){
+         var uRef=db.collection("usernames").doc(lower),pRef=db.collection("profiles").doc(uid);
+         return tx.get(uRef).then(function(uDoc){
+           if(uDoc.exists&&uDoc.data()&&uDoc.data().uid&&uDoc.data().uid!==uid)throw new Error("taken");
+           tx.set(uRef,{uid:uid,username:c.u,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+           tx.set(pRef,{username:c.u,usernameLower:lower,friends:[],
+             scores:{skyPilot:0},bestScore:0,
+             updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+         });
+       }).then(function(){toast("🎉 Welcome, "+c.u+"! Your account works in all 3 games!")});
+     });
+ }).catch(function(err){
+   toast(err&&err.message==="taken"?"😢 That username is taken — try another one!":authError(err,true));
+ }).then(function(){acctBusy(false);$("userPassInput").value=""});
+}
+function loginAccount(){
+ audio();
+ if(!fbReady){toast("📡 Accounts are offline right now — guest play works! ✈️");return}
+ var c=readCreds();if(!c)return;
+ acctBusy(true);toast("Logging in… 👤");
+ firebase.auth().signInWithEmailAndPassword(synthEmail(c.u),c.pw)
+  .then(function(){toast("👋 Welcome back, "+c.u+"!")})
+  .catch(function(err){toast(authError(err,false))})
+  .then(function(){acctBusy(false);$("userPassInput").value=""});
+}
+function signIn(){ /* Google (secondary option) */
  audio();
  if(!fbReady){toast("Leaderboard is offline right now — you can still play as guest! ✈️");return}
  var provider=new firebase.auth.GoogleAuthProvider();
@@ -1489,13 +1863,185 @@ function signIn(){
    }
  });
 }
-$("signInBtn").onclick=signIn;
-$("overSignInBtn").onclick=signIn;
+$("loginBtn").onclick=loginAccount;
+$("createAcctBtn").onclick=createAccount;
+$("googleBtn").onclick=signIn;
+$("userPassInput").addEventListener("keydown",function(e){if(e.key==="Enter")loginAccount()});
+$("userNameInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("userPassInput").focus()});
+$("overSignInBtn").onclick=function(){toMenu();
+ setTimeout(function(){scrollToEl("accountBox");$("userNameInput").focus()},150)};
 $("signOutBtn").onclick=function(){if(fbReady)firebase.auth().signOut()};
+function profileScore(pr){
+ if(!pr)return 0;
+ var sc=pr.scores||{};
+ return Number(sc.skyPilot||pr.bestScore||pr.skyPilotScore||0)||0;
+}
+function updateProfileScore(s){
+ if(!fbReady||!fbUser)return;
+ var db=firebase.firestore(),ref=db.collection("profiles").doc(fbUser.uid);
+ ref.get().then(function(doc){
+   var prev=doc.exists?profileScore(doc.data()):0;
+   if(s>prev){
+     var upd={bestScore:Math.max(s,Number(doc.exists&&doc.data().bestScore||0)),
+       updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+     upd["scores.skyPilot"]=s;
+     return ref.set(upd,{merge:true});
+   }
+ }).catch(function(){});
+}
+function ensureProfile(user){
+ var db=firebase.firestore();
+ var email=(user.email||"").toLowerCase(),isUsernameAcct=email.slice(-25)==="@players.jamilgames.local";
+ var uname=isUsernameAcct?email.split("@")[0]:((user.displayName||"Pilot")+"").slice(0,40);
+ var pRef=db.collection("profiles").doc(user.uid);
+ return pRef.get().then(function(doc){
+   if(doc.exists&&doc.data()&&doc.data().username){myUsername=doc.data().username;return}
+   myUsername=uname;
+   var data={username:uname,usernameLower:uname.toLowerCase(),
+     updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+   if(!doc.exists){data.friends=[];data.scores={skyPilot:0};data.bestScore=0}
+   var writes=[pRef.set(data,{merge:true})];
+   if(isUsernameAcct)writes.push(db.collection("usernames").doc(uname.toLowerCase())
+     .set({uid:user.uid,username:uname},{merge:true}));
+   return Promise.all(writes);
+ }).catch(function(){myUsername=uname});
+}
+function watchProfile(user){
+ if(profileUnsub){profileUnsub();profileUnsub=null}
+ myProfile=null;friendProfiles={};
+ if(!user){renderFriends();return}
+ profileUnsub=firebase.firestore().collection("profiles").doc(user.uid)
+  .onSnapshot(function(doc){
+    myProfile=doc.exists?doc.data():null;
+    if(myProfile&&myProfile.username)myUsername=myProfile.username;
+    updateWhoAmI();loadFriendProfiles();
+  },function(){renderFriends()});
+}
+function updateWhoAmI(){
+ $("whoAmI").textContent=fbUser?
+   ("👋 Flying as "+(myUsername||fbUser.displayName||"Pilot")+" ✈️ — friends can find you by this username!")
+   :"Playing as guest — create an account to save scores & add friends!";
+}
+function loadFriendProfiles(){
+ var friends=(myProfile&&Array.isArray(myProfile.friends))?myProfile.friends:[];
+ if(!friends.length){renderFriends();return}
+ var db=firebase.firestore();
+ Promise.all(friends.map(function(uid){
+   return db.collection("profiles").doc(uid).get()
+     .then(function(d){friendProfiles[uid]=d.exists?d.data():{username:"Pilot"}})
+     .catch(function(){friendProfiles[uid]={username:"Pilot"}});
+ })).then(renderFriends);
+}
+function renderFriends(){
+ var list=$("friendsList"),empty=$("friendsEmpty");
+ list.innerHTML="";
+ if(!fbUser){empty.textContent="Log in, then search a friend's username above to add them here! 👆";empty.style.display="";return}
+ var friends=(myProfile&&Array.isArray(myProfile.friends))?myProfile.friends.slice():[];
+ var rows=friends.map(function(uid){
+   var pr=friendProfiles[uid]||{};
+   return {uid:uid,name:pr.username||"Pilot",score:profileScore(pr),me:false};
+ });
+ rows.push({uid:fbUser.uid,name:(myUsername||"You")+" (you)",score:profileScore(myProfile),me:true});
+ rows.sort(function(a,b){return b.score-a.score});
+ var medals=["🥇","🥈","🥉"];
+ rows.forEach(function(r,i){
+   var li=document.createElement("li");if(r.me)li.className="me";
+   var rank=document.createElement("span");rank.className="rank";rank.textContent=medals[i]||(i+1);
+   var nm=document.createElement("span");nm.className="nm";nm.textContent="✈️ "+r.name;
+   var sc=document.createElement("span");sc.className="sc";sc.textContent=r.score.toLocaleString();
+   li.appendChild(rank);li.appendChild(nm);li.appendChild(sc);
+   if(!r.me){var rm=document.createElement("button");rm.className="removeFriend";
+     rm.textContent="✕";rm.setAttribute("aria-label","Remove "+r.name);
+     rm.onclick=function(){removeFriend(r.uid,r.name)};li.appendChild(rm)}
+   list.appendChild(li);
+ });
+ empty.style.display=friends.length?"none":"";
+ if(!friends.length)empty.textContent="No friends yet — search a username above and add your first friend! 👥";
+}
+function showFriendResult(uid,pr){
+ var box=$("friendResult");box.innerHTML="";box.classList.remove("on");
+ var name=(pr&&pr.username)||"Pilot";
+ var av=document.createElement("div");av.className="fAvatar";av.textContent="✈️";
+ var b=document.createElement("b");b.textContent=name;
+ var sc=document.createElement("div");sc.className="fScore";
+ sc.textContent="🏆 Sky Pilot best: "+profileScore(pr).toLocaleString();
+ var btn=document.createElement("button");btn.className="addFriendBtn";
+ var friends=(myProfile&&Array.isArray(myProfile.friends))?myProfile.friends:[];
+ if(fbUser&&uid===fbUser.uid){btn.textContent="😄 That's you, pilot!";btn.classList.add("done");btn.disabled=true}
+ else if(friends.indexOf(uid)>=0){btn.textContent="✅ Already your friend!";btn.classList.add("done");btn.disabled=true}
+ else{btn.textContent="➕ Add Friend";btn.onclick=function(){addFriend(uid,name,btn)}}
+ box.appendChild(av);box.appendChild(b);box.appendChild(sc);box.appendChild(btn);
+ void box.offsetWidth;box.classList.add("on");
+ sfx("gem");confetti(24);
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function searchFriend(){
+ audio();
+ var q=$("friendSearchInput").value.trim();
+ if(!q){toast("🔍 Type your friend's username first!");return}
+ if(!validUsername(q)){toast("👤 Usernames are 3–16 letters, numbers or _");return}
+ if(!fbReady){toast("📡 Friend search is offline right now — try again soon!");return}
+ if(!fbUser){toast("👤 Log in first, then you can add friends!");scrollToEl("accountBox");return}
+ toast("🔍 Searching for "+q+"…");
+ var db=firebase.firestore();
+ db.collection("usernames").doc(q.toLowerCase()).get().then(function(doc){
+   if(!doc.exists||!doc.data()||!doc.data().uid){
+     $("friendResult").classList.remove("on");
+     toast("😢 No pilot called \""+q+"\" yet — check the spelling!");return null;
+   }
+   var uid=doc.data().uid,uname=doc.data().username||q;
+   return db.collection("profiles").doc(uid).get().then(function(pdoc){
+     var pr=pdoc.exists?pdoc.data():{username:uname};
+     if(!pr.username)pr.username=uname;
+     friendProfiles[uid]=pr;
+     showFriendResult(uid,pr);
+   });
+ }).catch(function(err){
+   toast(err&&err.code==="permission-denied"
+     ?"👥 Friend search isn't switched on yet — try again soon!"
+     :"📡 Couldn't search right now — check your connection.");
+ });
+}
+$("friendSearchBtn").onclick=searchFriend;
+$("friendSearchInput").addEventListener("keydown",function(e){if(e.key==="Enter")searchFriend()});
+function addFriend(uid,name,btn){
+ if(!fbUser)return;
+ btn.disabled=true;btn.textContent="Adding…";
+ var db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+ db.collection("profiles").doc(fbUser.uid)
+  .set({friends:FV.arrayUnion(uid)},{merge:true})
+  .then(function(){
+    /* best-effort mutual add (rules may only allow writing your own profile) */
+    return db.collection("profiles").doc(uid)
+      .set({friends:FV.arrayUnion(fbUser.uid)},{merge:true}).catch(function(){});
+  })
+  .then(function(){
+    btn.textContent="🎉 "+name+" is your friend now!";btn.classList.add("done");
+    sfx("cheer");confetti(50);toast("👥 You and "+name+" are friends now!");
+  })
+  .catch(function(err){
+    btn.disabled=false;btn.textContent="➕ Add Friend";
+    toast(err&&err.code==="permission-denied"
+      ?"👥 Friends aren't switched on yet — try again soon!"
+      :"📡 Couldn't add friend — check your connection.");
+  });
+}
+function removeFriend(uid,name){
+ if(!fbUser)return;
+ var db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+ db.collection("profiles").doc(fbUser.uid)
+  .set({friends:FV.arrayRemove(uid)},{merge:true})
+  .then(function(){
+    return db.collection("profiles").doc(uid)
+      .set({friends:FV.arrayRemove(fbUser.uid)},{merge:true}).catch(function(){});
+  })
+  .then(function(){toast("Removed "+name+" from your friends.")})
+  .catch(function(){toast("📡 Couldn't remove friend — try again.")});
+}
 function initFirebase(tries){
  if(typeof firebase==="undefined"||!firebase.auth||!firebase.firestore){
    if(tries<24){setTimeout(function(){initFirebase(tries+1)},400);return}
-   boardNote("Leaderboard offline — guest play works great! ✈️");
+   boardNote("Leaderboard offline — guest play works great! ✈️");renderFriends();
    $("boardList").innerHTML='<li><span class="nm">Couldn\'t connect to the leaderboard.</span></li>';
    return;
  }
@@ -1504,13 +2050,17 @@ function initFirebase(tries){
    fbReady=true;
    firebase.auth().getRedirectResult().catch(function(){});
    firebase.auth().onAuthStateChanged(function(user){
-     fbUser=user;
-     $("signInBtn").style.display=user?"none":"";
+     fbUser=user;myUsername=null;
+     $("acctForm").style.display=user?"none":"";
      $("signOutBtn").style.display=user?"":"none";
-     $("whoAmI").textContent=user?("Flying as "+((user.displayName||"Pilot")+"").slice(0,40)+" ✈️")
-       :"Playing as guest — sign in to put your score on the board!";
-     renderBoard();
-     if(user&&pendingScore!=null){var s=pendingScore;pendingScore=null;saveScore(s)}
+     updateWhoAmI();renderBoard();
+     if(user){
+       ensureProfile(user).then(function(){
+         updateWhoAmI();renderBoard();watchProfile(user);
+         if(pendingScore!=null){var s=pendingScore;pendingScore=null;saveScore(s)}
+       });
+     }else{watchProfile(null);
+       $("friendResult").classList.remove("on")}
    });
    firebase.firestore().collection("aviationScores").orderBy("score","desc").limit(10)
      .onSnapshot(function(snap){
