@@ -14,3 +14,7 @@ https://scratchinstructor1-glitch.github.io/sky-pilot-aviation-game/
 ## Leaderboard
 
 Sign in with Google to save your best score to the global Top 10 leaderboard. Guest play works without signing in.
+
+## Coins & Plane Shop
+
+Earn coins from every flight — higher score, more coins. Spend coins in the plane shop to unlock premium plane skins.
