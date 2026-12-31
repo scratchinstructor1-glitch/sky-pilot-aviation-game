@@ -1,6 +1,6 @@
-# Sky Pilot: Aviation Game
+# Sky Pilot ∞ INFINITY EDITION ∞
 
-A bright 3D flying game by Jamil. Pilot your plane through glowing rings over islands and cities, collect stars, dodge mountains, balloons and storm clouds, and boost your way to the top.
+A bright 3D flying game by Jamil. Pilot your plane through glowing rings over islands and cities, collect stars, dodge mountains, balloons and storm clouds, barrel roll, hit FEVER mode with a rainbow trail, and boost your way to the top.
 
 ## Play
 
@@ -8,7 +8,7 @@ https://scratchinstructor1-glitch.github.io/sky-pilot-aviation-game/
 
 ## Controls
 
-- Phone: touch joystick + buttons
+- Phone: touch joystick steers, and the plane banks/tilts sideways as you steer + buttons
 - Keyboard/mouse: WASD / arrow keys
 
 ## Leaderboard
