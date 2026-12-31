@@ -18,3 +18,7 @@ Sign in with Google to save your best score to the global Top 10 leaderboard. Gu
 ## Coins & Plane Shop
 
 Earn coins from every flight — higher score, more coins. Spend coins in the plane shop to unlock premium plane skins.
+
+## Badges & Screen Tilt
+
+Earn achievement badges for flying feats, use the extra on-screen buttons, and enjoy the screen-tilt effect as your plane banks — the joystick still steers.

@@ -151,6 +151,52 @@ h1 .accent{color:transparent;text-shadow:none}
 @keyframes coinFall{to{transform:translateY(112vh) rotateY(720deg)}}
 @media(max-width:700px){#coinPill{font-size:13px;padding:5px 9px}#coinPill .pend{display:none}.skin{min-width:31%}}
 @media(prefers-reduced-motion:reduce){.skin.shakeIt,.coinDrop{animation:none}}
+
+/* ===== ACHIEVEMENTS + MORE BUTTONS + SCREEN TILT ===== */
+#menuBtns{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+.menuBtn{flex:1 1 30%;min-width:104px;border-radius:999px;padding:12px 8px;font-family:"Baloo 2";font-weight:800;font-size:16px;color:#fff;box-shadow:0 5px 0 rgba(23,54,93,.35);transition:transform .12s}
+.menuBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(23,54,93,.35)}
+.mb1{background:linear-gradient(180deg,#ffb020,#f59e0b)} .mb2{background:linear-gradient(180deg,#ff5da2,#e11d74)}
+.mb3{background:linear-gradient(180deg,#facc15,#d97706)} .mb4{background:linear-gradient(180deg,#2dd4bf,#0d9488)}
+.mb5{background:linear-gradient(180deg,#60a5fa,#2563eb)} .mb6{background:linear-gradient(180deg,#a78bfa,#7c3aed)}
+.flashTarget{animation:flashT 1.1s ease}
+@keyframes flashT{0%,100%{outline:0 solid transparent}30%{outline:5px solid #ffb020;outline-offset:4px}}
+#badgeMenu,#howMenu{z-index:26}
+.badgeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+.badge{border-radius:20px;padding:14px 9px;text-align:center;background:linear-gradient(180deg,#fff7d6,#ffe9a8);border:3px solid #ffd166;box-shadow:0 5px 0 rgba(180,83,9,.35)}
+.badge .bIcon{font-size:40px;line-height:1.1;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.badge b{font-family:"Baloo 2";font-size:16px;color:#92400e;display:block;margin-top:3px}
+.badge small{display:block;font-weight:800;color:#7c5a1e;font-size:12.5px;line-height:1.35;margin-top:2px}
+.badge .bReward{display:inline-block;margin-top:7px;background:#fff;border-radius:999px;padding:2px 10px;font-weight:900;font-size:12px;color:#b45309}
+.badge.locked{background:#eef2f7;border-color:#dbe4ef;box-shadow:0 5px 0 rgba(100,116,139,.25)}
+.badge.locked .bIcon{filter:grayscale(1);opacity:.45}
+.badge.locked b{color:#64748b}.badge.locked small{color:#94a3b8}
+.badge.locked .bReward{color:#94a3b8}
+#badgeProgress{text-align:center;font-family:"Baloo 2";font-weight:800;font-size:19px;color:#b45309}
+#badgeBarBg{height:18px;border-radius:999px;background:#f1e3bb;border:3px solid #fff;overflow:hidden;margin:8px auto 2px;max-width:460px;box-shadow:0 3px 0 rgba(180,83,9,.3)}
+#badgeBar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffb020,#ff5da2,#7b4ce0);transition:width .5s}
+#badgePop{position:fixed;top:calc(72px);left:50%;transform:translateX(-50%) translateY(-24px) scale(.85);z-index:45;display:flex;align-items:center;gap:13px;background:linear-gradient(180deg,#fffbe8,#ffeec2);border:4px solid #ffd166;border-radius:24px;padding:11px 20px 11px 14px;box-shadow:0 14px 36px rgba(120,70,0,.4),0 6px 0 rgba(180,83,9,.45);opacity:0;pointer-events:none;transition:all .32s cubic-bezier(.2,1.6,.4,1);max-width:94vw}
+#badgePop.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+#badgePop .bpIcon{font-size:46px;line-height:1}
+#badgePop small{display:block;font-weight:900;letter-spacing:2px;font-size:11px;color:#d97706}
+#badgePop b{font-family:"Baloo 2";font-size:21px;color:#92400e;line-height:1.1;display:block}
+#badgePop .bpCoins{font-weight:900;color:#0a7a45;font-size:14px}
+#shieldBtn{position:fixed;left:24px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:11;width:76px;height:76px;border-radius:50%;background:linear-gradient(180deg,#2dd4bf,#0d9488);color:#fff;font-family:"Baloo 2";font-weight:800;font-size:14px;box-shadow:0 6px 0 #065f56;display:none;touch-action:none;user-select:none;line-height:1.15}
+#loopBtn{position:fixed;right:38px;bottom:calc(264px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:11;width:70px;height:70px;border-radius:50%;background:linear-gradient(180deg,#ff8fab,#e11d74);color:#fff;font-family:"Baloo 2";font-weight:800;font-size:14px;box-shadow:0 6px 0 #9d174d;display:none;touch-action:none;user-select:none;line-height:1.15}
+#shieldBtn.on,#loopBtn.on{display:block}
+#shieldBtn:active,#loopBtn:active{transform:translateY(4px)}
+#shieldBtn.cooling,#loopBtn.cooling{filter:grayscale(.65);opacity:.62}
+#shieldBtn.readyGlow{animation:shieldGlow 1s ease-in-out infinite alternate}
+@keyframes shieldGlow{from{box-shadow:0 6px 0 #065f56,0 0 0 0 rgba(45,212,191,.0)}to{box-shadow:0 6px 0 #065f56,0 0 26px 7px rgba(45,212,191,.85)}}
+.howList{text-align:left;font-weight:800;color:#47648a;line-height:1.55;font-size:15px;background:#eef6ff;border-radius:18px;padding:14px 18px;margin:12px 0}
+@media(max-width:700px){
+ .badgeGrid{grid-template-columns:1fr 1fr}
+ .menuBtn{flex:1 1 30%;min-width:96px;font-size:14.5px;padding:11px 4px}
+ #shieldBtn{width:68px;height:68px;left:16px;bottom:calc(192px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #loopBtn{width:64px;height:64px;right:30px;bottom:calc(260px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #badgePop{top:64px;padding:9px 15px 9px 11px}#badgePop .bpIcon{font-size:38px}#badgePop b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){#badgePop{transition:opacity .2s}.flashTarget,#shieldBtn.readyGlow{animation:none}}
 </style>
 </head>
 <body>
@@ -176,6 +222,9 @@ h1 .accent{color:transparent;text-shadow:none}
 <div id="stickBase"><div id="stick">✈️</div></div>
 <button id="boostBtn">BOOST<br>🚀</button>
 <button id="rollBtn">🌀<br>ROLL</button>
+<button id="shieldBtn" aria-label="Shield">🛡️<br>SHIELD</button>
+<button id="loopBtn" aria-label="Loop the loop">➰<br>LOOP</button>
+<div id="badgePop" role="status"><span class="bpIcon">🏅</span><span><small>🏅 BADGE UNLOCKED!</small><b id="bpName">Badge</b><span class="bpCoins" id="bpCoins"></span></span></div>
 <div id="toast" role="status"></div>
 
 <!-- MENU -->
@@ -185,22 +234,32 @@ h1 .accent{color:transparent;text-shadow:none}
     <div class="infinityBadge">∞ INFINITY EDITION ∞</div>
     <p class="tag">✈️ Fly through golden rings, grab rainbow gems, barrel-roll &amp; beat the Storm King!</p>
     <div id="coinBar"><span id="coinBalance">🪙 0 coins</span><span class="coinHow">Fly → your score becomes coins → buy plane skins! 🛍️</span></div>
+    <div id="menuBtns">
+      <button class="menuBtn mb1" id="badgesBtn">🏅 Badges</button>
+      <button class="menuBtn mb2" id="menuShopBtn">🛍️ Plane Shop</button>
+      <button class="menuBtn mb3" id="menuBoardBtn">🏆 Leaders</button>
+      <button class="menuBtn mb4" id="menuWorldsBtn">🌍 Worlds</button>
+      <button class="menuBtn mb5" id="menuHowBtn">❓ How to Play</button>
+      <button class="menuBtn mb6" id="menuSoundBtn">🔊 Sound</button>
+    </div>
     <div class="cols">
       <div>
-        <h2>🛍️ Plane Skin Shop <span style="font-size:13px;color:#b45309">— earn coins by flying!</span></h2>
+        <h2 id="shopHeading">🛍️ Plane Skin Shop <span style="font-size:13px;color:#b45309">— earn coins by flying!</span></h2>
         <div class="skins" id="skins"></div>
-        <h2>🌍 Pick your world</h2>
+        <h2 id="worldsHeading">🌍 Pick your world</h2>
         <div class="worlds" id="worlds"></div>
         <button class="bigPlay" id="playBtn">▶ &nbsp;TAKE OFF!</button>
         <div class="how">
-          🕹️ <b>Steer:</b> joystick / WASD / drag — plane <b>banks &amp; tilts sideways</b> as it turns! ✈️<br>
+          🕹️ <b>Steer:</b> joystick / WASD / drag — the plane <b>banks</b> and the <b>whole screen tilts</b> as you turn (the tilt is just for looks — the joystick steers!) ✈️<br>
+          🛡️ <b>Shield:</b> SHIELD or F blocks one crash &nbsp;➰ <b>Loop-the-loop:</b> LOOP or R<br>
+          🏅 <b>Badges:</b> earn achievements for bonus coins — tap <b>🏅 Badges</b> above!<br>
           🚀 <b>Turbo:</b> BOOST or SPACE &nbsp;🌀 <b>Barrel roll:</b> ROLL or Q<br>
           👑 Golden rings = triple &nbsp;💎 Rainbow gems = mega &nbsp;🔥 Combo ×5 = <b>FEVER</b> double points!<br>
           ⛈️ Dodge storms &amp; mountains — 3 hearts. Every 3 levels: zap the <b>Storm King</b> through rings!<br>
           🪙 <b>Coins:</b> after each flight you earn <b>score ÷ 10</b> + bonuses for rings, stars, gems &amp; the Storm King. Higher score = more coins! Grab floating 🪙 for +5 each. Spend coins on skins above — no real money, ever.
         </div>
       </div>
-      <div class="board">
+      <div class="board" id="boardPanel">
         <h2>🏆 GLOBAL TOP 10</h2>
         <ol id="boardList"><li><span class="nm">Loading pilots…</span></li></ol>
         <div id="boardStatus">Connecting to the leaderboard…</div>
@@ -214,6 +273,42 @@ h1 .accent{color:transparent;text-shadow:none}
   </div>
 </div>
 
+
+<!-- BADGES -->
+<div class="overlay" id="badgeMenu">
+  <div class="panel">
+    <h1 style="font-size:clamp(34px,7vw,52px)">🏅 BADGES</h1>
+    <p class="tag">Achievements to collect — every badge pays bonus coins! 🪙</p>
+    <div id="badgeProgress">0 / 16 badges</div>
+    <div id="badgeBarBg"><div id="badgeBar"></div></div>
+    <div class="badgeGrid" id="badgeGrid"></div>
+    <div class="btnCol"><button class="btn go" id="badgeCloseBtn">✈️ Back to flying</button></div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div class="overlay" id="howMenu">
+  <div class="panel smallPanel">
+    <h1 style="font-size:clamp(34px,7vw,52px)">HOW TO FLY</h1>
+    <div class="howList">
+      🕹️ <b>Joystick steers</b> (or WASD / arrows / drag).<br>
+      🎢 The <b>screen tilts</b> when your plane banks, rolls &amp; boosts — it looks awesome, but the joystick does the steering!<br>
+      🚀 <b>BOOST</b> / SPACE — turbo speed<br>
+      🌀 <b>ROLL</b> / Q — barrel roll (dodges crashes!)<br>
+      ➰ <b>LOOP</b> / R — loop-the-loop<br>
+      🛡️ <b>SHIELD</b> / F — bubble blocks one crash<br>
+      ⭕ Fly through rings 👑 golden = triple points<br>
+      ⭐ Stars &nbsp;💎 rainbow gems &nbsp;🪙 grab coins (+5)<br>
+      🔥 Combo ×5 = <b>FEVER</b> double points!<br>
+      ⛈️ Dodge storms &amp; mountains — you have 3 hearts.<br>
+      👑 Every 3 levels the <b>Storm King</b> appears — zap him with rings!<br>
+      🪙 Score becomes coins → buy skins in the Plane Shop.<br>
+      🏅 Earn <b>badges</b> for bonus coins!
+    </div>
+    <div class="btnCol"><button class="btn go" id="howCloseBtn">✈️ Got it — let's fly!</button></div>
+  </div>
+</div>
+
 <!-- PAUSE -->
 <div class="overlay" id="pauseMenu">
   <div class="panel smallPanel">
@@ -222,6 +317,8 @@ h1 .accent{color:transparent;text-shadow:none}
     <div class="btnCol">
       <button class="btn go" id="resumeBtn">▶ Keep flying</button>
       <button class="btn warn" id="restartBtn">↻ Restart flight</button>
+      <button class="btn" id="pauseBadgesBtn">🏅 My Badges</button>
+      <button class="btn" id="pauseHowBtn">❓ How to Play</button>
       <button class="btn" id="quitBtn">🏠 Back to menu</button>
     </div>
   </div>
@@ -248,6 +345,7 @@ h1 .accent{color:transparent;text-shadow:none}
       <button class="btn go" id="againBtn">✈️ Fly again!</button>
       <button class="btn warn" id="shopBtn">🛍️ Skin Shop — spend my coins!</button>
       <button class="btn warn" id="overSignInBtn" style="display:none">🏆 Sign in to save my score</button>
+      <button class="btn" id="overBadgesBtn">🏅 My Badges</button>
       <button class="btn" id="overMenuBtn">🏠 Back to menu</button>
     </div>
   </div>
@@ -298,7 +396,97 @@ function saveCoins(){try{
  localStorage.setItem("skyPilotOwnedSkins",JSON.stringify(ownedSkins));
  localStorage.setItem("skyPilotSkin",String(skinIdx));
 }catch(e){}}
+
 function fmt(n){return Math.floor(n).toLocaleString()}
+/* ----- Achievements / badges (saved on this device) ----- */
+var ACHIEVEMENTS=[
+ {id:"firstFlight",icon:"✈️",name:"First Flight",desc:"Take off for the first time",reward:25},
+ {id:"ring10",icon:"⭕",name:"Ring Rookie",desc:"Fly through 10 rings in total",reward:50},
+ {id:"ring50",icon:"🎯",name:"Ring Master",desc:"Fly through 50 rings in total",reward:150},
+ {id:"gold",icon:"👑",name:"Golden Touch",desc:"Fly through a golden ring",reward:50},
+ {id:"score5k",icon:"🌟",name:"High Flyer",desc:"Score 5,000 in one flight",reward:100},
+ {id:"score15k",icon:"🏆",name:"Sky Legend",desc:"Score 15,000 in one flight",reward:300},
+ {id:"roll1",icon:"🌀",name:"Barrel Roller",desc:"Do your first barrel roll",reward:25},
+ {id:"roll25",icon:"🌪️",name:"Roll Master",desc:"Do 25 barrel rolls in total",reward:100},
+ {id:"fever",icon:"🔥",name:"Fever Pilot",desc:"Start FEVER mode (combo ×5)",reward:75},
+ {id:"boss",icon:"⛈️",name:"Storm Slayer",desc:"Defeat the Storm King",reward:200},
+ {id:"gem",icon:"💎",name:"Gem Hunter",desc:"Grab a rainbow gem",reward:75},
+ {id:"coin50",icon:"🪙",name:"Coin Hunter",desc:"Collect 50 floating coins in total",reward:100},
+ {id:"level5",icon:"⚡",name:"Level 5 Pilot",desc:"Reach level 5 in one flight",reward:75},
+ {id:"buy1",icon:"🛍️",name:"First Purchase",desc:"Buy a plane skin with coins",reward:50},
+ {id:"rocket",icon:"🚀",name:"Rocket Owner",desc:"Own the Rocket Ship skin",reward:250},
+ {id:"allWorlds",icon:"🌍",name:"World Explorer",desc:"Fly in all 4 worlds",reward:150}
+];
+var badges=[],stats={flights:0,rings:0,stars:0,gems:0,rolls:0,bosses:0,coinsCollected:0,golden:0,fevers:0,worlds:[]};
+try{
+ var savedBadges=JSON.parse(localStorage.getItem("skyPilotBadges")||"[]");
+ if(Array.isArray(savedBadges))badges=savedBadges.filter(function(id){return ACHIEVEMENTS.some(function(a){return a.id===id})});
+ var savedStats=JSON.parse(localStorage.getItem("skyPilotStats")||"null");
+ if(savedStats)for(var sk in stats)if(savedStats[sk]!==undefined)stats[sk]=savedStats[sk];
+ if(!Array.isArray(stats.worlds))stats.worlds=[];
+}catch(e){}
+function saveBadges(){try{
+ localStorage.setItem("skyPilotBadges",JSON.stringify(badges));
+ localStorage.setItem("skyPilotStats",JSON.stringify(stats));
+}catch(e){}}
+var badgeQueue=[],badgeShowing=false;
+function showBadgePop(a){
+ badgeQueue.push(a);
+ if(badgeShowing)return;
+ badgeShowing=true;
+ (function next(){
+   var cur=badgeQueue.shift();
+   if(!cur){badgeShowing=false;return}
+   var pop=$("badgePop");
+   pop.querySelector(".bpIcon").textContent=cur.icon;
+   $("bpName").textContent=cur.name;
+   $("bpCoins").textContent="+"+cur.reward+" 🪙 bonus coins!";
+   pop.classList.add("show");
+   setTimeout(function(){pop.classList.remove("show");setTimeout(next,380)},3200);
+ })();
+}
+function unlock(id){
+ var a=null;
+ for(var i=0;i<ACHIEVEMENTS.length;i++)if(ACHIEVEMENTS[i].id===id)a=ACHIEVEMENTS[i];
+ if(!a||badges.indexOf(id)>=0)return;
+ badges.push(id);coins+=a.reward;saveCoins();saveBadges();
+ sfx("cheer");confetti(40);coinShower(10);
+ showBadgePop(a);renderBadges();updateCoinUI();
+ if(state==="menu")renderSkins();
+}
+function checkAchievements(){
+ if(stats.flights>=1)unlock("firstFlight");
+ if(stats.rings>=10)unlock("ring10");
+ if(stats.rings>=50)unlock("ring50");
+ if(stats.golden>=1)unlock("gold");
+ if(stats.rolls>=1)unlock("roll1");
+ if(stats.rolls>=25)unlock("roll25");
+ if(stats.fevers>=1)unlock("fever");
+ if(stats.bosses>=1)unlock("boss");
+ if(stats.gems>=1)unlock("gem");
+ if(stats.coinsCollected>=50)unlock("coin50");
+ if(stats.worlds.length>=4)unlock("allWorlds");
+ if(ownedSkins.length>3)unlock("buy1");
+ if(ownedSkins.indexOf(8)>=0)unlock("rocket");
+}
+function renderBadges(){
+ var grid=$("badgeGrid");if(!grid)return;grid.innerHTML="";
+ ACHIEVEMENTS.forEach(function(a){
+  var got=badges.indexOf(a.id)>=0;
+  var d=document.createElement("div");d.className="badge"+(got?"":" locked");
+  d.innerHTML='<span class="bIcon">'+(got?a.icon:"🔒")+'</span><b>'+a.name+'</b><small>'+a.desc+'</small>'+
+   '<span class="bReward">'+(got?"✓ UNLOCKED · +"+a.reward+" 🪙":"Reward: "+a.reward+" 🪙")+'</span>';
+  grid.appendChild(d);
+ });
+ $("badgeProgress").textContent=badges.length+" / "+ACHIEVEMENTS.length+" badges unlocked"+(badges.length===ACHIEVEMENTS.length?" — YOU GOT THEM ALL! 👑":"");
+ $("badgeBar").style.width=(badges.length/ACHIEVEMENTS.length*100)+"%";
+ var bb=$("badgesBtn");if(bb)bb.textContent="🏅 Badges "+badges.length+"/"+ACHIEVEMENTS.length;
+}
+function openBadges(){renderBadges();$("badgeMenu").classList.add("on");sfx("click")}
+function openHow(){$("howMenu").classList.add("on");sfx("click")}
+function scrollToEl(id){var el=$(id);if(!el)return;
+ el.scrollIntoView({behavior:"smooth",block:"center"});
+ el.classList.remove("flashTarget");void el.offsetWidth;el.classList.add("flashTarget")}
 var lastHudCoinText="";
 function updateCoinUI(){
  $("coinBalance").textContent="🪙 "+fmt(coins)+" coins";
@@ -331,7 +519,7 @@ function pickSkin(i,btn){
   coins-=s.price;ownedSkins.push(i);skinIdx=i;saveCoins();renderSkins();applySkin();
   sfx("buy");confetti(60);coinShower(16);
   toast("🎉 Unlocked "+s.name+" for 🪙 "+fmt(s.price)+"! You're flying it now!");
-  if(typeof unlock==="function")unlock("buy1","First skin bought! 🛍️");
+  unlock("buy1");if(i===8)unlock("rocket");checkAchievements();
   return;
  }
  sfx("denied");
@@ -398,7 +586,10 @@ function startMusic(){stopMusic();if(muted)return;musicTimer=setInterval(functio
  noteI++;
 },typeof feverT!=="undefined"&&feverT>0?190:245)}
 function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
-$("muteBtn").onclick=function(){muted=!muted;$("muteBtn").textContent=muted?"🔇":"🔊";if(muted)stopMusic();else{audio();startMusic()}toast(muted?"Sound off 🔇":"Sound on 🔊")};
+function toggleSound(){muted=!muted;$("muteBtn").textContent=muted?"🔇":"🔊";
+ var ms=$("menuSoundBtn");if(ms)ms.textContent=muted?"🔇 Sound Off":"🔊 Sound On";
+ if(muted)stopMusic();else{audio();startMusic()}toast(muted?"Sound off 🔇":"Sound on 🔊")}
+$("muteBtn").onclick=toggleSound;
 
 /* ---------- Three.js scene ---------- */
 var has3D=typeof THREE!=="undefined";
@@ -453,7 +644,11 @@ function buildPlane(){
    new THREE.MeshBasicMaterial({color:0xff8a3d,transparent:true,opacity:.92}));
  flame.rotation.x=Math.PI/2;flame.position.z=3.6;rocket.add(flame);planeParts.flame=flame;
  rocket.visible=false;plane.add(rocket);planeParts.rocket=rocket;
+ var shieldBubble=new THREE.Mesh(new THREE.SphereGeometry(3.1,22,16),
+   new THREE.MeshPhongMaterial({color:0x4dd8ff,transparent:true,opacity:.26,shininess:160,specular:0xffffff,depthWrite:false}));
+ shieldBubble.visible=false;plane.add(shieldBubble);planeParts.shield=shieldBubble;
  plane.traverse(function(o){if(o.isMesh)o.castShadow=true});
+ shieldBubble.castShadow=false;
  plane.position.set(0,6,0);
  scene.add(plane);
 }
@@ -737,8 +932,8 @@ function awardCoins(){
  updateCoinUI();renderSkins();
  return amount;
 }
-var feverT=0,rollT=0,rollCD=0,rollDir=1,rollCount=0,currentBank=0,dragVx=0,
-    stormT=26,stormZoneT=0,lightningT=0,boss=null,achieved={},hueT=0;
+var feverT=0,rollT=0,rollCD=0,rollDir=1,rollCount=0,currentBank=0,dragVx=0,screenTilt=0,loopT=0,loopCD=0,shieldOn=false,shieldCD=0,
+    stormT=26,stormZoneT=0,lightningT=0,boss=null,hueT=0;
 var RAINBOW=[0xff4d6d,0xff8a3d,0xffd23f,0x3ddc84,0x4dd8ff,0x9b5de5];
 function confetti(n){
  var cols=["#ff4d6d","#ffb020","#ffd23f","#3ddc84","#4dd8ff","#b06be8","#ff5da2"];
@@ -749,10 +944,6 @@ function confetti(n){
   d.style.transform="rotate("+(Math.random()*360)+"deg)";
   document.body.appendChild(d);
   (function(el){setTimeout(function(){el.remove()},4200)})(d)}
-}
-function unlock(id,msg){
- if(achieved[id])return;achieved[id]=true;
- toast("🏅 Achievement: "+msg);sfx("cheer");confetti(26);
 }
 function lightningFlash(big){
  var l=$("lightning");l.style.transition="none";l.style.opacity=big?.85:.5;
@@ -765,8 +956,27 @@ function doRoll(){
  rollT=.68;rollCD=1.15;rollDir=vx<-1?-1:1;rollCount++;
  invincible=Math.max(invincible,.75);sfx("roll");
  burst(plane.position,0xb06be8,12);
- if(rollCount===1)unlock("roll1","First barrel roll! 🌀");
- if(rollCount>=10)unlock("roll10","Roll master ×10! 🌀");
+ stats.rolls++;saveBadges();checkAchievements();
+}
+
+function doLoop(){
+ if(state!=="playing"||loopCD>0||loopT>0||rollT>0)return;
+ loopT=.95;loopCD=4;invincible=Math.max(invincible,1.05);sfx("roll");
+ score+=30;setScore();banner("➰ LOOP-THE-LOOP +30!");
+ burst(plane.position,0xff5da2,16);
+}
+function doShield(){
+ if(state!=="playing"||shieldOn||shieldCD>0)return;
+ shieldOn=true;sfx("gem");banner("🛡️ SHIELD UP!");
+ burst(plane.position,0x4dd8ff,18);updateActionBtns();
+}
+function updateActionBtns(){
+ var sb=$("shieldBtn"),lb=$("loopBtn");
+ if(shieldOn){sb.innerHTML="🛡️<br>ON!";sb.classList.remove("cooling","readyGlow")}
+ else if(shieldCD>0){sb.innerHTML="🛡️<br>"+Math.ceil(shieldCD)+"s";sb.classList.add("cooling");sb.classList.remove("readyGlow")}
+ else{sb.innerHTML="🛡️<br>SHIELD";sb.classList.remove("cooling");sb.classList.add("readyGlow")}
+ if(loopCD>0&&loopT<=0){lb.innerHTML="➰<br>"+Math.ceil(loopCD)+"s";lb.classList.add("cooling")}
+ else{lb.innerHTML="➰<br>LOOP";lb.classList.remove("cooling")}
 }
 function spawnBoss(){
  if(!has3D||boss)return;
@@ -793,17 +1003,17 @@ function damageBoss(){
  burst(boss.g.position,0xffd23f,26);
  $("bossBar").style.width=Math.max(0,boss.hp/boss.max*100)+"%";
  if(boss.hp<=0){
-   score+=1000;bossCount++;setScore();confetti(110);sfx("cheer");sfx("thunder");
+   score+=1000;bossCount++;stats.bosses++;saveBadges();setScore();confetti(110);sfx("cheer");sfx("thunder");
    burst(boss.g.position,0xff4d8d,40);burst(boss.g.position,0x4dd8ff,40);
    banner("👑 STORM KING DEFEATED! +1000 🎉");
    scene.remove(boss.g);boss=null;$("bossWrap").classList.remove("on");
-   unlock("boss","Storm King slayer! 👑");lives=Math.min(3,lives+1);setHearts();
+   checkAchievements();lives=Math.min(3,lives+1);setHearts();
  }else banner("⚡ ZAP! Storm King HP "+boss.hp);
 }
 function startFever(){
- feverT=9;$("feverGlow").classList.add("on");
+ feverT=9;stats.fevers++;saveBadges();$("feverGlow").classList.add("on");
  banner("🔥 FEVER MODE! Double points! 🔥","fever");sfx("fever");confetti(40);
- unlock("fever","FEVER pilot! 🔥");startMusic();
+ checkAchievements();startMusic();
 }
 function setHearts(){$("hearts").innerHTML=[1,2,3].map(function(i){
  return '<span class="'+(i<=lives?"":"lost")+'">♥</span>'}).join("")}
@@ -820,7 +1030,9 @@ function startGame(){
  score=0;combo=0;bestCombo=0;lives=3;ringCount=0;starCount=0;level=1;boost=100;
  px=0;py=6;vx=0;vy=0;invincible=0;spawnT=.7;state="playing";
  gemCount=0;bossCount=0;coinPickupCount=0;coinsAwarded=false;lastCoinParts=null;updateCoinUI();
- feverT=0;rollT=0;rollCD=0;rollCount=0;currentBank=0;stormT=26;stormZoneT=0;achieved={};
+ feverT=0;rollT=0;rollCD=0;rollCount=0;currentBank=0;screenTilt=0;loopT=0;loopCD=0;shieldOn=false;shieldCD=0;stormT=26;stormZoneT=0;
+ stats.flights++;if(stats.worlds.indexOf(worldIdx)<0)stats.worlds.push(worldIdx);saveBadges();
+ setTimeout(checkAchievements,900);updateActionBtns();
  if(boss){scene.remove(boss.g);boss=null}
  $("bossWrap").classList.remove("on");$("feverGlow").classList.remove("on");$("speedLines").classList.remove("on");
  plane.visible=true;plane.rotation.set(0,0,0);plane.position.set(0,6,0);
@@ -828,6 +1040,7 @@ function startGame(){
  $("menu").classList.remove("on");$("overMenu").classList.remove("on");$("pauseMenu").classList.remove("on");
  $("hud").classList.add("on");$("boostWrap").classList.add("on");
  $("stickBase").classList.add("on");$("boostBtn").classList.add("on");$("rollBtn").classList.add("on");
+ $("shieldBtn").classList.add("on");$("loopBtn").classList.add("on");
  banner("∞ TAKE OFF! ∞ ✈️");sfx("level");startMusic();
 }
 function endFlight(){
@@ -862,6 +1075,7 @@ function showGameOver(){
  $("overSub").textContent=s>=3000?"The clouds are cheering for you! 🎉":"Every great pilot practices — fly again!";
  $("hud").classList.remove("on");$("boostWrap").classList.remove("on");
  $("stickBase").classList.remove("on");$("boostBtn").classList.remove("on");$("rollBtn").classList.remove("on");
+ $("shieldBtn").classList.remove("on");$("loopBtn").classList.remove("on");
  $("feverGlow").classList.remove("on");$("speedLines").classList.remove("on");$("bossWrap").classList.remove("on");
  if(Math.floor(score)>=1200)confetti(80);
  $("overMenu").classList.add("on");
@@ -880,6 +1094,7 @@ function toMenu(){
  $("pauseMenu").classList.remove("on");$("overMenu").classList.remove("on");
  $("hud").classList.remove("on");$("boostWrap").classList.remove("on");
  $("stickBase").classList.remove("on");$("boostBtn").classList.remove("on");$("rollBtn").classList.remove("on");
+ $("shieldBtn").classList.remove("on");$("loopBtn").classList.remove("on");
  $("feverGlow").classList.remove("on");$("speedLines").classList.remove("on");$("bossWrap").classList.remove("on");
  if(boss){scene.remove(boss.g);boss=null}feverT=0;
  $("menu").classList.add("on");
@@ -894,7 +1109,19 @@ $("shopBtn").onclick=function(){toMenu();
 $("resumeBtn").onclick=function(){pauseGame(false)};
 $("pauseBtn").onclick=function(){pauseGame(true)};
 $("quitBtn").onclick=toMenu;
+
 $("overMenuBtn").onclick=toMenu;
+$("badgesBtn").onclick=openBadges;
+$("pauseBadgesBtn").onclick=openBadges;
+$("overBadgesBtn").onclick=openBadges;
+$("badgeCloseBtn").onclick=function(){$("badgeMenu").classList.remove("on");sfx("click")};
+$("menuHowBtn").onclick=openHow;
+$("pauseHowBtn").onclick=openHow;
+$("howCloseBtn").onclick=function(){$("howMenu").classList.remove("on");sfx("click")};
+$("menuShopBtn").onclick=function(){sfx("click");scrollToEl("shopHeading");scrollToEl("skins")};
+$("menuWorldsBtn").onclick=function(){sfx("click");scrollToEl("worlds")};
+$("menuBoardBtn").onclick=function(){sfx("click");scrollToEl("boardPanel")};
+$("menuSoundBtn").onclick=function(){audio();toggleSound()};
 
 /* ---------- Input ---------- */
 addEventListener("keydown",function(e){
@@ -903,6 +1130,8 @@ addEventListener("keydown",function(e){
  if(e.key==="Escape"||e.key.toLowerCase()==="p"){if(state==="playing")pauseGame(true);else if(state==="paused")pauseGame(false)}
  if(e.key==="Enter"&&state==="menu")startGame();
  if(e.key.toLowerCase()==="q"||e.key.toLowerCase()==="e")doRoll();
+ if(e.key.toLowerCase()==="r"||e.key.toLowerCase()==="l")doLoop();
+ if(e.key.toLowerCase()==="f")doShield();
 });
 addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false});
 var stickBase=$("stickBase"),stick=$("stick");
@@ -921,6 +1150,8 @@ var boostBtn=$("boostBtn");
 boostBtn.addEventListener("pointerdown",function(e){boosting=true;boostBtn.setPointerCapture(e.pointerId);e.preventDefault()});
 ["pointerup","pointercancel"].forEach(function(ev){boostBtn.addEventListener(ev,function(){boosting=false})});
 $("rollBtn").addEventListener("pointerdown",function(e){e.preventDefault();doRoll()});
+$("loopBtn").addEventListener("pointerdown",function(e){e.preventDefault();doLoop()});
+$("shieldBtn").addEventListener("pointerdown",function(e){e.preventDefault();doShield()});
 document.addEventListener("pointerdown",function(e){
  if(state!=="playing")return;
  if(e.target.closest("button")||e.target===stickBase||stickBase.contains(e.target))return;
@@ -985,7 +1216,16 @@ function loop(now){
  camera.position.z=camera.aspect<0.8?19:(camera.aspect<1.2?15.5:12);
  if(shake>0){shake-=dt;camera.position.x+=(Math.random()-.5)*shake*2.4;camera.position.y+=(Math.random()-.5)*shake*2.4}
  camera.lookAt(plane.position.x*.8,plane.position.y+.4,-24);
- camera.rotateZ(currentBank*.16);
+ /* SCREEN TILT: the whole view rolls as the plane banks/rolls/boosts.
+    Purely visual — steering is still 100% the joystick/keys. */
+ var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var tiltTarget=currentBank*(reduced?.12:.42);
+ if(state==="playing"&&rollT>0)tiltTarget+=Math.sin((1-Math.max(0,rollT)/.68)*Math.PI*2)*rollDir*(reduced?.05:.22);
+ if(state==="playing"&&loopT>0)tiltTarget+=Math.sin((1-Math.max(0,loopT)/.95)*Math.PI)*(reduced?.03:.14);
+ if(state==="playing"&&(boosting||keys[" "]||keys["shift"]))tiltTarget+=Math.sin(hueT*9)*(reduced?.004:.028);
+ if(feverT>0)tiltTarget+=Math.sin(hueT*3.2)*(reduced?.006:.045);
+ screenTilt+=(tiltTarget-screenTilt)*Math.min(1,dt*(reduced?3:6.5));
+ camera.rotateZ(screenTilt);
  renderer.render(scene,camera);
 }
 function moveWorld(dt,speed,ambient){
@@ -1032,11 +1272,19 @@ function update(dt){
  var targetBank=Math.max(-1.08,Math.min(1.08,-steerX*.92-vx*.016));
  currentBank+=(targetBank-currentBank)*Math.min(1,dt*5.2);
  if(rollCD>0)rollCD-=dt;
+ if(loopCD>0){var prevLoopCD=Math.ceil(loopCD);loopCD-=dt;if(Math.ceil(loopCD)!==prevLoopCD)updateActionBtns()}
+ if(shieldCD>0){var prevShieldCD=Math.ceil(shieldCD);shieldCD-=dt;if(Math.ceil(shieldCD)!==prevShieldCD||shieldCD<=0)updateActionBtns()}
+ if(planeParts.shield){planeParts.shield.visible=shieldOn;
+   if(shieldOn)planeParts.shield.scale.setScalar(1+Math.sin(hueT*7)*.06)}
  if(rollT>0){rollT-=dt;var rp=1-Math.max(0,rollT)/.68;
    plane.rotation.z=currentBank+rollDir*rp*Math.PI*2;
    if(rollT<=0)plane.rotation.z=currentBank;
  }else plane.rotation.z=currentBank;
- plane.rotation.x+=((vy*.02)-plane.rotation.x)*Math.min(1,dt*7);
+ if(loopT>0){loopT-=dt;var lp=1-Math.max(0,loopT)/.95;
+   plane.rotation.x=-lp*Math.PI*2;
+   plane.position.y=py+Math.sin(lp*Math.PI)*2.6;
+   if(loopT<=0){plane.rotation.x=0;updateActionBtns()}
+ }else plane.rotation.x+=((vy*.02)-plane.rotation.x)*Math.min(1,dt*7);
  plane.rotation.y+=((-currentBank*.34)-plane.rotation.y)*Math.min(1,dt*6);
  if(invincible>0){invincible-=dt;plane.visible=Math.floor(invincible*10)%2===0;if(invincible<=0)plane.visible=true}
  // engine trail
@@ -1045,8 +1293,8 @@ function update(dt){
    particles.push({g:(function(){var m=ball(wantBoost||feverT>0?.38:.22,trailC,plane.position.x,plane.position.y-.15,2.6);m.material=new THREE.MeshBasicMaterial({color:trailC,transparent:true,opacity:.8});scene.add(m);return m})(),vx:(Math.random()-.5)*1.4,vy:-.6,vz:2,life:.55})}
  // score for distance
  distAcc+=speed*dt;score+=speed*dt*(wantBoost?.55:.32)*(feverT>0?2:1);setScore();
- if(score>=5000)unlock("score5k","5,000 point pilot! 🌟");
- if(score>=15000)unlock("score15k","15,000 — SKY LEGEND! 👑");
+ if(score>=5000)unlock("score5k");
+ if(score>=15000)unlock("score15k");
  if(feverT>0){feverT-=dt;
    if(Math.random()<.5)burst(plane.position,RAINBOW[Math.floor(Math.random()*6)],2);
    if(feverT<=0){$("feverGlow").classList.remove("on");banner("Fever over — combo again! 🔥");startMusic()}}
@@ -1059,7 +1307,7 @@ function update(dt){
    if(stormT<=0){stormT=30+Math.random()*14;stormZoneT=9;lightningT=0;
      banner("⛈️ STORM ZONE! Dodge the clouds!");sfx("thunder");lightningFlash(true);
      for(var sz=0;sz<3;sz++)spawnObstacle(999,999,"storm");
-     unlock("storm","Storm chaser! ⛈️")}}
+     }}
  /* Storm King boss */
  if(boss){boss.t+=dt;
    boss.g.position.x=Math.sin(boss.t*.75)*8.5;
@@ -1092,13 +1340,11 @@ function update(dt){
    if(!o.hit&&o.g.position.z>-1.6&&o.g.position.z<1.6){
      d=Math.hypot(P.x-o.g.position.x,P.y-o.g.position.y);
      if(d<(o.golden?2.65:2.45)){o.hit=true;combo++;bestCombo=Math.max(bestCombo,combo);ringCount++;
+       stats.rings++;if(o.golden)stats.golden++;saveBadges();checkAchievements();
        var pts=100*Math.min(combo,8)*(o.golden?3:1)*(feverT>0?2:1);
        score+=pts;boost=Math.min(100,boost+(o.golden?18:9));
        burst(o.g.position,o.golden?0xffc21f:WORLDS[worldIdx].ring,o.golden?34:20);
        burst(o.g.position,0xffffff,8);sfx(o.golden?"gem":"ring");
-       if(ringCount===1)unlock("ring1","First ring! ⭕");
-       if(o.golden)unlock("gold","Golden ring! 👑");
-       if(ringCount>=25)unlock("ring25","25 rings! ⭕⭕⭕");
        if(combo>=5&&feverT<=0)startFever();
        else banner(o.golden?"👑 GOLDEN +"+pts+"!":(combo>=3?"COMBO ×"+combo+"! 🔥":"+"+pts+" ⭕"));
        scene.remove(o.g);rings.splice(i,1);setScore();
@@ -1107,7 +1353,7 @@ function update(dt){
          if(level%3===0&&!boss)spawnBoss();
          else banner("LEVEL "+level+"! ⚡ Faster!");
          if(level%3===0)lives=Math.min(3,lives+1);setHearts();
-         if(level>=5)unlock("level5","Level 5 pilot! ⚡")}
+         if(level>=5)unlock("level5")}
        continue;
      }
    }
@@ -1118,16 +1364,14 @@ function update(dt){
  for(i=pickups.length-1;i>=0;i--){o=pickups[i];o.g.position.z+=speed*dt;o.g.rotation.y+=dt*4.5;
    if(o.gem&&o.inner)o.inner.material.color.setHSL((hueT*.7)%1,.9,.6);
    if(Math.abs(o.g.position.z)<1.8&&Math.hypot(P.x-o.g.position.x,P.y-o.g.position.y)<(o.gem?2.2:1.9)){
-     if(o.coin){coinPickupCount++;burst(o.g.position,0xffc21f,12);sfx("coin");
-       if(coinPickupCount===1)unlock("coin1","First coin grabbed! 🪙");
-       if(coinPickupCount>=25)unlock("coin25","25 coins in one flight! 🪙");
-     }else if(o.gem){gemCount++;var gpts=300*(feverT>0?2:1);score+=gpts;boost=100;
+     if(o.coin){coinPickupCount++;stats.coinsCollected++;saveBadges();checkAchievements();
+       burst(o.g.position,0xffc21f,12);sfx("coin");
+     }else if(o.gem){gemCount++;stats.gems++;saveBadges();var gpts=300*(feverT>0?2:1);score+=gpts;boost=100;
        RAINBOW.forEach(function(c){burst(o.g.position,c,7)});
        sfx("gem");banner("💎 RAINBOW GEM +"+gpts+"!","fever");confetti(36);
-       unlock("gem","Rainbow gem hunter! 💎");
-     }else{starCount++;score+=50*(feverT>0?2:1);boost=Math.min(100,boost+13);
-       burst(o.g.position,0xffd23f,10);sfx("star");
-       if(starCount>=20)unlock("star20","20 stars! ⭐")}
+       checkAchievements();
+     }else{starCount++;stats.stars++;saveBadges();score+=50*(feverT>0?2:1);boost=Math.min(100,boost+13);
+       burst(o.g.position,0xffd23f,10);sfx("star")}
      setScore();
      scene.remove(o.g);pickups.splice(i,1);continue;
    }
@@ -1141,7 +1385,10 @@ function update(dt){
    if(!o.passed&&Math.abs(o.g.position.z)<1.5){
      var hitX=Math.abs(P.x-o.g.position.x)<o.radius*.82;
      var hitY=tall?(P.y<o.cy+2.6):(Math.abs(P.y-cy)<o.radius*.85);
-     if(hitX&&hitY&&invincible<=0){
+     if(hitX&&hitY&&invincible<=0&&shieldOn){
+       o.passed=true;shieldOn=false;shieldCD=12;invincible=1.4;shake=.4;updateActionBtns();
+       burst(P,0x4dd8ff,30);sfx("zap");banner("🛡️ SHIELD SAVED YOU!");
+     }else if(hitX&&hitY&&invincible<=0){
        o.passed=true;lives--;combo=0;setHearts();setScore();shake=.85;invincible=1.6;
        if(feverT>0){feverT=0;$("feverGlow").classList.remove("on");startMusic()}
        $("flash").style.opacity=1;setTimeout(function(){$("flash").style.opacity=0},140);
@@ -1251,7 +1498,7 @@ function initFirebase(tries){
 }
 
 init3D();
-setHearts();setScore();renderSkins();updateCoinUI();
+setHearts();setScore();renderSkins();updateCoinUI();renderBadges();
 initFirebase(0);
 })();
 </script>
